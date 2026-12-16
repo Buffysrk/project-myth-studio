@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#130e1b"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Project Myth · Night Shift</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 25% 0,#391629,transparent 58rem),#110e18;color:#fff1e6;font:1rem/1.45 system-ui,sans-serif;min-height:100vh;color-scheme:dark}
+main{width:min(94%,1290px);margin:auto;padding:24px 0 48px}header,.row,.brand,.readout{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:0 0 20px;border-bottom:1px solid #614156}
+.brand{font:bold 1.45rem Georgia,serif;letter-spacing:-1px}.brand svg{color:#ff7195;width:39px}h1,p,h2{margin:0}h1{font:normal clamp(2.45rem,5.3vw,4.8rem)/1.08 Georgia,serif;letter-spacing:-.055em}small,p,footer{font-size:.94rem;color:#d2bfd0}h2{font-size:1.2rem;letter-spacing:-.03em}
+#intro{margin:28px 0 18px;align-items:end}#intro p{margin-top:9px}#total{color:#ffcc96;font-size:1.35rem;font-weight:600;white-space:nowrap}#net{color:#ffc889;font-size:.92rem}#net.ok{color:#9fe3c6}
+button{border:1px solid #66445b;border-radius:10px;padding:10px 14px;font:inherit;font-size:.938rem;background:#291c2d;color:#ffe5e4;cursor:pointer}button:focus-visible{outline:2px solid #ffaec0;outline-offset:1px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}#room{position:relative;border-radius:13px;box-shadow:0 12px 40px #0005;border:1px solid #6e485a}canvas{width:100%;image-rendering:pixelated;display:block;border-radius:13px}
+.chair{display:flex;align-items:flex-end;justify-content:center;position:absolute;background:transparent;border:1px solid transparent;border-radius:6px;padding:0;width:13.8%;height:21.5%;transform:translate(-50%,-60%);outline-offset:-2px}.chair:hover,.chair.selected{background:#ffe7ed18;border-color:var(--tint)}.chair b{background:#100e19f0;color:#fff1e2;box-shadow:0 2px 0 var(--tint);padding:1px 5px;border-radius:4px;position:relative;top:12%;font-size:clamp(.78rem,1vw,1rem);line-height:1.35}.chair.asleep b{color:#c6b5c6;box-shadow:none}.chair.selected b{color:var(--tint)}
+#picked{margin:20px 0 8px;background:#221a2b;border-left:3px solid var(--tint);padding:16px 18px;border-radius:4px 12px 12px 4px}#picked h2{color:var(--tint)}#picked p{margin-top:6px}
+#list{margin:8px 0}#list button{width:100%;border:0;border-radius:0;border-bottom:1px solid #3d2a41;padding:10px 6px;display:grid;grid-template-columns:1fr 76px 3em;align-items:center;background:none;gap:8px;text-align:left}#list button:hover,#list button.selected{background:#352339;border-radius:7px}#list strong{color:var(--tint);margin-right:9px}#list span{color:#d9ccd9;font-size:.875rem}#list b{text-align:right;font-weight:500}#list em{font-style:normal;color:#d4bdce;font-size:.9rem}#list em.active{color:#96eac7}
+footer{padding:20px 0 0;border-top:1px solid #49354b;margin-top:16px;font-size:.88rem}.eyebrow{display:block;color:#ff95ae;font-size:.82rem;letter-spacing:.15em;font-weight:700;text-transform:uppercase;margin-bottom:5px}#refresh{padding:7px 12px}button:disabled{opacity:.7}
+@media(min-width:961px){.office{position:sticky;top:18px}}@media(max-width:960px){main{max-width:724px}.grid{grid-template-columns:1fr;gap:20px}#picked{margin-top:14px}}
+@media(max-width:570px){main{padding-top:13px}.brand{font-size:1.18rem;gap:6px}.brand svg{width:28px}#intro{margin:16px 0;display:block}#total{display:none}#intro p,#net,footer{font-size:.86rem}.chair b{font-size:clamp(9px,2.7vw,13px);padding:1px 2px}.readout{gap:7px}#refresh{padding:9px 10px}header{padding-bottom:12px}#picked{padding:11px 14px}#picked h2{font-size:1.04rem}#picked p,#list button{font-size:.92rem}#list button{grid-template-columns:1fr 65px 3em;gap:4px;min-height:48px}#list button span{display:block}#list button strong{display:block}#net{text-align:right}h2{font-size:1.12rem}}
+</style></head><body><main>
+<header><div class="brand"><svg viewBox="0 0 48 44" fill="currentColor" aria-hidden="true"><path d="M1 8 15 11 21 18 18 2 24 10 30 2 27 18 33 11 47 8 39 18 43 19 33 23 35 27 29 26 24 42 19 26 13 27 15 23 5 19 9 18Z"/><path d="m15 16 7 5-2 3zm18 0-7 5 2 3z" fill="#140e16"/></svg>Project Myth</div><div class="readout"><span id="net" role="status">Connecting</span><button id="refresh">Refresh</button></div></header>
+<div id="intro" class="row"><div><span class="eyebrow">Studio activity</span><h1>Night shift</h1><p id="stamp">Checking the latest desk updates…</p></div><div id="total"></div></div>
+<div class="grid"><section class="office" aria-label="Animated studio"><div id="room"><canvas width="504" height="326" aria-hidden="true"></canvas><div id="desks"></div></div><div id="picked" aria-live="polite"><h2 id="name">Select a desk</h2><p id="detail">Tap anyone in the room to see their status.</p></div><p>Desks wake up when work is reported and rest after four quiet minutes. Percentages show progress on each assignment.</p></section>
+<section><div class="row"><h2>Team</h2><small id="count">15 desks</small></div><div id="list"></div></section></div>
+<footer>Checks for updates every 30 seconds while open. Times shown in the UK. Status reflects the latest published handoff.</footer></main>
+<script>
+const roster=[
+ ['Project Manager','Mara','#ffc47f'],['Lead Dev','Lucien','#ec5884'],['Concept Designer','Sable','#dbabff'],
+ ['Model Dev','Cinder','#ec874a'],['Stage Dev','Noct','#58cebe'],['Sound Dev','Echo','#8ba8f8'],
+ ['Character Dev','Selene','#f0cbbe'],['Gameplay Dev','Jett','#78c2fd'],['Tools Dev','Pip','#ea87be'],
+ ['QA','Ward','#8fd59e'],['Model Inspector','Iris','#bb92ed'],['Stage Inspector','Vale','#fdd765'],['Fun Dev','Rook','#ff6255'],
+ ['UI Dev','Lux','#70e4db'],['Music Dev','Sonata','#e19ec6']
+];
+(function office(){
+ const by=id=>document.getElementById(id),canvas=document.querySelector('#room canvas')
+ const c=canvas.getContext('2d')
+ const box=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)}
+ const line=(x,y,x2,y2,col)=>{const m=Math.max(Math.abs(x2-x),Math.abs(y2-y));for(let a=0;a<=m;a++)box(x+(x2-x)*a/m,y+(y2-y)*a/m,1,1,col)}
+ const orb=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+ const glow=(x,y,r,col)=>{let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');box(x-r,y-r,2*r,2*r,g)}
+ const ink='#120f1e',gold='#eda567',paper='#ffe0a8'
+ function candle(x,y,t){
+  const dy=Math.round(Math.sin(x+t*1.3))
+  box(x-1,y-6,3,7,paper);box(x-1,y-9+dy,3,3,'#ff803b');box(x,y-11+dy,1,4,'#fff6b4');glow(x,y-8,18,'#ffac534f')
+ }
+ function paintRoom(){
+  box(0,0,504,326,'#21182b')
+  for(let row=0;row<15;row++)for(let x=-24+row%2*12;x<504;x+=24)box(x,row*7,23,6,['#332136','#2d2035','#39283f'][Math.abs(Math.floor(x/24)+row)%3])
+  for(let x of [88,170,252,334,416]){
+   for(let y=4;y<95;y++){
+    let r=Math.min(33,Math.floor((y-4)*1.2),Math.floor(11+Math.sqrt((y-4)*16)))
+    box(x-r-4,y,r*2+9,1,ink);box(x-r-2,y,r*2+5,1,'#81516a');box(x-r,y,r*2+1,1,'hsl('+(254+y*.78)+',45%,'+(14+y*.48)+'%)')
+   }
+   for(let i=0;i<13;i++)box(x-22+(i*11)%45,20+(i*23)%32,1,1,paper)
+   if(x===252){glow(x,36,38,'#fd5d6299');orb(x,36,18,'#f66c68');orb(x-1,35,16,'#ff9982');orb(x-4,28,5,'#fa8976')}
+   for(let a=-30;a<=30;a+=6){
+    const y=52+Math.abs(a*27+x*3)%20
+    box(x+a-2,y,6,94-y,'#251933')
+    for(let k=0;k<10;k++)box(x+a-2+k%2*3,y+2+Math.floor(k/2)*5,1,2,(a+x+k)%4===0?gold:'#513352')
+    if((a+30)%24===0)for(let k=0;k<18;k++)box(x+a-Math.floor(k/5),y-18+k,1+2*Math.floor(k/5),1,ink)
+   }
+   for(let d of [-16,16]){box(x+d,19,2,72,ink);line(x+d,36,x,12,ink)}
+   box(x-33,48,67,2,ink);box(x-37,89,75,4,ink)
+   for(let d of [-1,1])for(let y=0;y<91;y++){
+    let r=Math.floor(5+19*Math.pow(Math.abs(52-y)/52,2))
+    box(x+37*d-(d===1?0:r),y,r,1,'#480f29');box(x+37*d+d*r,y,2,1,'#852744');if(y===52)box(x+37*d-5,y,12,3,gold)
+   }
+  }
+  for(let x of [4,461])for(let j=0;j<4;j++){
+   const y=j*22+4;box(x,y,39,20,ink)
+   for(let i=0;i<9;i++){
+    const h=10+(i*29+j*3)%9
+    box(x+2+4*i,y+19-h,3,h,['#6e3456','#844153','#49386d','#295768','#ac604b'][(i+j)%5]);box(x+2+4*i,y+21-h,3,1,gold)
+   }
+   box(x,y+19,39,3,'#703948')
+  }
+  box(0,94,504,232,ink)
+  for(let i=0;i<30;i++)for(let x=-54+(i%3)*18;x<504;x+=54)box(x,i*8+97,53,7,i%2?'#332339':'#392940')
+  for(let y of [100,179,260]){
+   box(8,y,488,63,'#7e364e');box(10,y+2,484,59,'#421d34')
+   for(let x=15;x<493;x+=6){box(x,y+4,3,1,'#af6156');box(x,y+58,3,1,'#af6156')}
+  }
+  for(let x of [129,375]){
+   box(x,0,1,29,'#af6555');box(x-12,30,25,2,gold)
+   for(let s of [-1,1]){line(x,16,x+s*12,29,gold);line(x,40,x+s*12,32,gold)}
+   box(x-1,40,3,4,'#fb6766')
+  }
+  for(const x of [24,160,301,480]){
+   box(x-3,240,6,42,'#765069');box(x-9,280,18,3,gold);box(x-10,254,20,2,gold)
+   for(let n=-1;n<=1;n++)candle(x+9*n,254,0)
+  }
+  box(177,247,107,47,ink);box(181,244,99,39,'#782244')
+  for(let i=0;i<5;i++){box(185+18*i,248,17,23,'#9d3555');box(193+18*i,257,2,2,gold)}
+  box(182,271,98,14,'#db536b');for(let x of [175,273]){box(x,266,14,22,'#571a39');box(x,264,14,7,'#b93e65')}
+  box(202,284,57,12,ink);box(205,282,51,7,'#945343');for(let x of [209,248]){box(x,295,4,9,ink);candle(x,284,1)}
+  box(225,280,13,6,paper);box(230,280,1,6,'#86545f')
+  const back=document.createElement('canvas');back.width=504;back.height=326;back.getContext('2d').drawImage(canvas,0,0);return back
+ }
+ const background=paintRoom()
+ const seats=roster.map(([role,name,tint],id)=>{
+  const x=id<6?72+id*72:id<13?36+(id-6)*72:id===13?93:377,y=id<6?114:id<13?194:274
+  const btn=document.createElement('button');btn.style.left=x/5.04+'%';btn.style.top=y/3.26+'%';btn.className='chair';btn.style.setProperty('--tint',tint);btn.innerHTML='<b>'+name+'</b>';btn.onclick=()=>choose(id);by('desks').append(btn)
+  return {role,name,tint,x,y,id,btn}
+ })
+ function sitter({x,y,id,tint,active,btn},t){
+  const nod=active?Math.round(Math.sin(t*.4+id)):3,p=y-26+nod,side=id%2===0?1:-1,h=x-side*8,m=x+side*12,tap=active?t%2:0
+  const skin=['#ebae8a','#be806c','#ffe0c8','#b77353','#efb395'][id%5]
+  box(x-18,y-24,36,33,ink);box(x-16,y-26,32,25,'#632939');box(h-10,p+5,21,17,ink);box(h-4,p+5,8,11,tint);box(h-10,p-8,21,14,ink);box(h-8,p-10,17,18,ink);box(h-7,p-6,15,12,skin);box(h-5,p+6,11,2,skin);box(h-8,p-10,17,6,tint);box(h-10,p-7,4,8,tint);box(h+7,p-8,3,10,tint)
+  for(let i=0;i<5;i++)box(h-6+3*i,p-6,3,(id+i*2)%5+1,tint)
+  if(id%3===0){box(h-10,p-12,5,5,tint);box(h+6,p-12,5,5,tint)}
+  if(id%3===1){box(h-7,p-12,13,3,tint);box(h+1,p-14,6,2,tint)}
+  if(id%3===2){box(h-10,p-2,3,14,tint);box(h+8,p,3,14,tint)}
+  for(const d of [-1,1]){box(h+d*4-1,p+1,3,active?3:1,ink);if(active)box(h+d*4,p+2,1,1,'#ff475b')}
+  box(x-30,y-5,60,22,ink);box(x-29,y-4,58,15,'#8c4b4a');box(x-29,y+9,58,4,'#5e3039');box(x-28,y+11,56,1,'#c5785c');box(x-6,y+4,18,4,ink)
+  for(let a=0;a<2;a++)box(h-7+a*10,y-3+(active?(t+a)%2:1),6,4,skin)
+  if(id===2){for(let k=0;k<3;k++){box(x-20+k*14,y-4+k,13,12,paper);line(x-18+k*14,y+4,x-11+k*14,y-1,'#7d3653')}line(x-11+tap,y+4,x+1,y-11,ink);box(x+2,y-12,3,3,tint)}
+  else if(id===14){box(x-39,y-6,79,16,ink);for(let i=0;i<26;i++){box(x-38+i*3,y-4,3,8,paper);box(x-38+i*3,y-4,1,8,'#898098');if(![0,3].includes(i%7))box(x-40+i*3,y-4,3,5,ink)}for(let j=0;j<20;j++)box(x+16,y-26+j,13+Math.floor(j*1.6),1,'#231829');line(x+16,y-28,x+60,y-44,gold);line(x+60,y-43,x+50,y-11,ink);candle(x+23,y-26,t);for(let k=0;k<2;k++)box(x-22+k*12,y-6+tap,7,5,skin)}
+  else{
+   const screens=id===1||id===13?[x-15,x+15]:[m]
+   for(const mid of screens){box(mid-2,y-3,4,5,ink);box(mid-7,y+2,14,1,ink);box(mid-11,y-18,23,16,ink);box(mid-9,y-16,19,12,active?'#302440':'#231e2b');if(active){glow(mid,y-12,20,tint+'55');for(let v=0;v<4;v++)box(mid-7,y-14+2*v,4+(id+Math.floor(t/2)+v*3)%11,1,v%2?tint:paper)}else box(mid+6,y-4,2,1,tint)}
+   if(id===12){box(x-19,y-3,21,9,ink);for(let a of [-1,1])box(x-11+a*8,y+3,5,5,'#8d7eac');box(x-18,y+1,6,2,paper);box(x-16,y-1,2,6,paper);for(let k=0;k<4;k++)box(x-5+k%2*3,y+Math.floor(k/2)*3+tap,2,2,['#ff6072','#34ffc7','#ffd686','#5692ff'][k])}
+  }
+  if(!active){c.fillStyle=paper;c.font='bold 8px monospace';c.fillText('z',h+7,p-12);c.fillText('z',h+12,p-16-(t%3));c.fillText('Z',h+17,p-22-t%3)}
+  if(btn.matches(':hover,:focus-visible'))box(x-30,y+15,60,2,tint)
+  if(id%2===0&&id!==14)candle(x-22,y+1,t)
+ }
+ const feed='https://raw.githubusercontent.com/Buffysrk/project-myth-studio/status/status.json'
+ const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
+ const stamp=minute=>minute?fmt.format(new Date(minute*60000))+' UK':'No report'
+ let state=null,selected=null,online=false,reading=false
+ const rows=seats.map(({id,name,role,tint})=>{
+  const btn=document.createElement('button');btn.style.setProperty('--tint',tint)
+  btn.innerHTML='<div><strong>'+name+'</strong><span>'+role+'</span></div><em></em><b></b>'
+  btn.onclick=()=>{choose(id);if(innerWidth<=960)by('picked').scrollIntoView({block:'center'})}
+  by('list').append(btn);return btn
+ })
+ function choose(id){selected=id;update()}
+ function update(){
+  const latest=state?Math.max(...state.map(p=>p[1])):0
+  if(state&&selected===null)selected=state.findIndex(p=>p[1]===latest)
+  let count=0
+  for(const s of seats){
+   const [percent,minute]=state?.[s.id]||[0,0],age=Date.now()-minute*60000
+   s.active=!!(online&&minute&&percent>0&&percent<100&&age>=-60000&&age<240000)
+   if(s.active)count++
+   const phase=!minute?'Unknown':percent===100?'Done':s.active?'Active':percent===0?'Queued':'Resting'
+   const progress=minute?percent+'%':'—',row=rows[s.id]
+   row.querySelector('em').textContent=phase;row.querySelector('em').className=s.active?'active':'';row.querySelector('b').textContent=progress
+   const chosen=s.id===selected
+   for(const button of [row,s.btn]){
+    button.classList.toggle('selected',chosen);button.setAttribute('aria-pressed',String(chosen));button.setAttribute('aria-label',[s.name,s.role,phase,progress,stamp(minute)].join(' · '))
+   }
+   s.btn.classList.toggle('asleep',!s.active)
+   if(chosen){by('picked').style.setProperty('--tint',s.tint);by('name').textContent=s.name+' · '+s.role;by('detail').textContent=[phase,progress,stamp(minute)].join(' · ')}
+  }
+  by('stamp').textContent=state?'Last activity · '+stamp(latest):'Waiting for a status update'
+  by('count').textContent=online?count+' active · '+(15-count)+' quiet':'15 desks'
+  by('total').textContent=online?count+' of 15 active':''
+  if(!reading){by('net').textContent=!online?'Offline':Date.now()-latest*60000>=240000?'Quiet':'Connected';by('net').classList.toggle('ok',online)}
+ }
+ async function sync(){
+  if(reading||document.hidden)return
+  reading=true;by('refresh').disabled=true;by('net').textContent='Checking'
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000)
+  try{
+   const r=await fetch(feed+'?t='+Math.floor(Date.now()/30000),{signal:controller.signal,cache:'no-store',credentials:'omit'})
+   if(!r.ok)throw Error()
+   const data=await r.json()
+   if(data?.v!==1||!Array.isArray(data.desks)||data.desks.length!==15||!data.desks.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(Number.isSafeInteger)&&pair[0]>=0&&pair[0]<=100&&pair[1]>=0&&pair[1]<=Math.floor(Date.now()/60000)+2))throw Error()
+   if(state&&data.desks.some((p,i)=>p[1]<state[i][1]))throw Error()
+   state=data.desks;online=true
+  }catch{online=false}
+  finally{clearTimeout(timeout);reading=false;by('refresh').disabled=false;update()}
+ }
+ let t=0
+ function draw(){
+  if(document.hidden)return
+  c.drawImage(background,0,0)
+  for(const x of [129,375])for(const i of [-12,-6,0,6,12])candle(x+i,29,t)
+  for(const s of seats)sitter(s,t)
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t++
+ }
+ by('refresh').onclick=sync
+ window.addEventListener('online',sync);window.addEventListener('offline',()=>{online=false;update()});document.addEventListener('visibilitychange',sync)
+ sync();update();draw();setInterval(draw,300);setInterval(update,5000);setInterval(sync,30000)
+})();
+</script></body></html>
