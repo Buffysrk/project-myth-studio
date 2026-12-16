@@ -21,7 +21,7 @@ footer{padding:20px 0 0;border-top:1px solid #49354b;margin-top:16px;font-size:.
 <header><div class="brand"><svg viewBox="0 0 48 44" fill="currentColor" aria-hidden="true"><path d="M1 8 15 11 21 18 18 2 24 10 30 2 27 18 33 11 47 8 39 18 43 19 33 23 35 27 29 26 24 42 19 26 13 27 15 23 5 19 9 18Z"/><path d="m15 16 7 5-2 3zm18 0-7 5 2 3z" fill="#140e16"/></svg>Project Myth</div><div class="readout"><span id="net" role="status">Connecting</span><button id="refresh">Refresh</button></div></header>
 <div id="intro" class="row"><div><span class="eyebrow">Studio activity</span><h1>Night shift</h1><p id="stamp">Checking the latest desk updates…</p></div><div id="total"></div></div>
 <div class="grid"><section class="office" aria-label="Animated studio"><div id="room"><canvas width="504" height="326" aria-hidden="true"></canvas><div id="desks"></div></div><div id="picked" aria-live="polite"><h2 id="name">Select a desk</h2><p id="detail">Tap anyone in the room to see their status.</p></div><p>Desks wake up when work is reported and rest after four quiet minutes. Percentages show progress on each assignment.</p></section>
-<section><div class="row"><h2>Team</h2><small id="count">15 desks</small></div><div id="list"></div></section></div>
+<section><div class="row"><h2>Team</h2><small id="count">16 desks</small></div><div id="list"></div></section></div>
 <footer>Checks for updates every 30 seconds while open. Times shown in the UK. Status reflects the latest published handoff.</footer></main>
 <script>
 const roster=[
@@ -29,7 +29,7 @@ const roster=[
  ['Model Dev','Cinder','#ec874a'],['Stage Dev','Noct','#58cebe'],['Sound Dev','Echo','#8ba8f8'],
  ['Character Dev','Selene','#f0cbbe'],['Gameplay Dev','Jett','#78c2fd'],['Tools Dev','Pip','#ea87be'],
  ['QA','Ward','#8fd59e'],['Model Inspector','Iris','#bb92ed'],['Stage Inspector','Vale','#fdd765'],['Fun Dev','Rook','#ff6255'],
- ['UI Dev','Lux','#70e4db'],['Music Dev','Sonata','#e19ec6']
+ ['UI Dev','Lux','#70e4db'],['Music Dev','Sonata','#e19ec6'],['Sound Technician','Dex','#5eead6']
 ];
 (function office(){
  const by=id=>document.getElementById(id),canvas=document.querySelector('#room canvas')
@@ -98,11 +98,46 @@ const roster=[
  }
  const background=paintRoom()
  const seats=roster.map(([role,name,tint],id)=>{
-  const x=id<6?72+id*72:id<13?36+(id-6)*72:id===13?93:377,y=id<6?114:id<13?194:274
+  const x=id<6?72+id*72:id<13?36+(id-6)*72:[93,377,230][id-13],y=id<6?114:id<13?194:274
   const btn=document.createElement('button');btn.style.left=x/5.04+'%';btn.style.top=y/3.26+'%';btn.className='chair';btn.style.setProperty('--tint',tint);btn.innerHTML='<b>'+name+'</b>';btn.onclick=()=>choose(id);by('desks').append(btn)
+  if(role==='Sound Technician')btn.style.width='22%'
   return {role,name,tint,x,y,id,btn}
  })
- function sitter({x,y,id,tint,active,btn},t){
+ function mixingDesk(x,y,h,p,t,tap,active,tint,skin){
+  const pink='#ff779d',light=active?tint:'#89708f'
+  box(h-10,p-14,21,4,ink);box(h-9,p-14,19,1,gold)
+  box(x-55,y-7,111,24,ink);box(x-53,y-5,107,18,'#473651');box(x-51,y+13,103,2,light)
+  for(const side of [-1,1]){
+   const ear=h+side*10,speaker=x+side*45,deck=x+side*29
+   box(ear-1,p-12,3,11,ink);box(ear-3,p-5,7,10,ink);box(ear-2,p-4,5,7,pink);box(ear-1,p-3,3,4,gold)
+   box(speaker-8,y-32,17,36,ink);box(speaker-7,y-31,15,33,'#53415b')
+   for(const [dy,r] of [[-25,5],[-11,7]]){
+    orb(speaker,y+dy,r,ink);orb(speaker,y+dy,r-1,light);orb(speaker,y+dy,r-3,'#261d35')
+    orb(speaker,y+dy,1+tap,paper)
+   }
+   orb(deck,y+2,10,ink);orb(deck,y+2,8,'#826389');orb(deck,y+2,7,ink);orb(deck,y+2,3,side<0?pink:tint)
+   const angle=active?t*side:1
+   box(deck+5*Math.cos(angle),y+2+5*Math.sin(angle),2,2,paper)
+   line(deck+side*10,y-6,deck+side*5,y+2,gold)
+   for(let j=0;j<3;j++)box(speaker-6+j*5,y+6,3,3,[pink,gold,tint][j])
+  }
+  box(x-18,y-6,37,18,ink)
+  for(let j=0;j<6;j++){
+   const fader=x-15+6*j
+   box(fader,y-4,2,10,'#826389');box(fader-1,y-3+(j*2+tap)%6,4,2,paper)
+   box(fader-1,y+7,4,2,j%2?pink:tint)
+  }
+  box(x-33,y-22,26,15,ink)
+  for(let j=0;j<7;j++){
+   const levels=active?1+Math.round(2.5*(1+Math.sin(j*1.8+t*1.2))):1
+   for(let n=0;n<levels;n++)box(x-30+j*3,y-10-n*2,2,1,n>=4?pink:n===3?gold:light)
+  }
+  if(active){
+   glow(x-20,y-14,17,tint+'40')
+   box(x-14+tap*3,y-7,5,4,skin);box(x+13,y-6-tap,5,4,skin)
+  }
+ }
+ function sitter({x,y,id,role,tint,active,btn},t){
   const nod=active?Math.round(Math.sin(t*.4+id)):3,p=y-26+nod,side=id%2===0?1:-1,h=x-side*8,m=x+side*12,tap=active?t%2:0
   const skin=['#ebae8a','#be806c','#ffe0c8','#b77353','#efb395'][id%5]
   box(x-18,y-24,36,33,ink);box(x-16,y-26,32,25,'#632939');box(h-10,p+5,21,17,ink);box(h-4,p+5,8,11,tint);box(h-10,p-8,21,14,ink);box(h-8,p-10,17,18,ink);box(h-7,p-6,15,12,skin);box(h-5,p+6,11,2,skin);box(h-8,p-10,17,6,tint);box(h-10,p-7,4,8,tint);box(h+7,p-8,3,10,tint)
@@ -114,6 +149,7 @@ const roster=[
   box(x-30,y-5,60,22,ink);box(x-29,y-4,58,15,'#8c4b4a');box(x-29,y+9,58,4,'#5e3039');box(x-28,y+11,56,1,'#c5785c');box(x-6,y+4,18,4,ink)
   for(let a=0;a<2;a++)box(h-7+a*10,y-3+(active?(t+a)%2:1),6,4,skin)
   if(id===2){for(let k=0;k<3;k++){box(x-20+k*14,y-4+k,13,12,paper);line(x-18+k*14,y+4,x-11+k*14,y-1,'#7d3653')}line(x-11+tap,y+4,x+1,y-11,ink);box(x+2,y-12,3,3,tint)}
+  else if(role==='Sound Technician')mixingDesk(x,y,h,p,t,tap,active,tint,skin)
   else if(id===14){box(x-39,y-6,79,16,ink);for(let i=0;i<26;i++){box(x-38+i*3,y-4,3,8,paper);box(x-38+i*3,y-4,1,8,'#898098');if(![0,3].includes(i%7))box(x-40+i*3,y-4,3,5,ink)}for(let j=0;j<20;j++)box(x+16,y-26+j,13+Math.floor(j*1.6),1,'#231829');line(x+16,y-28,x+60,y-44,gold);line(x+60,y-43,x+50,y-11,ink);candle(x+23,y-26,t);for(let k=0;k<2;k++)box(x-22+k*12,y-6+tap,7,5,skin)}
   else{
    const screens=id===1||id===13?[x-15,x+15]:[m]
@@ -127,7 +163,8 @@ const roster=[
  const feed='https://raw.githubusercontent.com/Buffysrk/project-myth-studio/status/status.json'
  const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
  const stamp=minute=>minute?fmt.format(new Date(minute*60000))+' UK':'No report'
- let state=null,selected=null,online=false,reading=false
+ const target=roster.findIndex(([,name])=>'#'+name.toLowerCase()===location.hash.toLowerCase())
+ let state=null,selected=target<0?null:target,online=false,reading=false
  const rows=seats.map(({id,name,role,tint})=>{
   const btn=document.createElement('button');btn.style.setProperty('--tint',tint)
   btn.innerHTML='<div><strong>'+name+'</strong><span>'+role+'</span></div><em></em><b></b>'
@@ -154,8 +191,8 @@ const roster=[
    if(chosen){by('picked').style.setProperty('--tint',s.tint);by('name').textContent=s.name+' · '+s.role;by('detail').textContent=[phase,progress,stamp(minute)].join(' · ')}
   }
   by('stamp').textContent=state?'Last activity · '+stamp(latest):'Waiting for a status update'
-  by('count').textContent=online?count+' active · '+(15-count)+' quiet':'15 desks'
-  by('total').textContent=online?count+' of 15 active':''
+  by('count').textContent=online?count+' active · '+(seats.length-count)+' quiet':seats.length+' desks'
+  by('total').textContent=online?count+' of '+seats.length+' active':''
   if(!reading){by('net').textContent=!online?'Offline':Date.now()-latest*60000>=240000?'Quiet':'Connected';by('net').classList.toggle('ok',online)}
  }
  async function sync(){
@@ -166,8 +203,10 @@ const roster=[
    const r=await fetch(feed+'?t='+Math.floor(Date.now()/30000),{signal:controller.signal,cache:'no-store',credentials:'omit'})
    if(!r.ok)throw Error()
    const data=await r.json()
-   if(data?.v!==1||!Array.isArray(data.desks)||data.desks.length!==15||!data.desks.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(Number.isSafeInteger)&&pair[0]>=0&&pair[0]<=100&&pair[1]>=0&&pair[1]<=Math.floor(Date.now()/60000)+2))throw Error()
-   if(state&&data.desks.some((p,i)=>p[1]<state[i][1]))throw Error()
+   // A cached 15-desk response can arrive before the first report for Dex.
+   if(data?.v!==1||!Array.isArray(data.desks)||![15,seats.length].includes(data.desks.length)||
+      !data.desks.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(Number.isSafeInteger)&&pair[0]>=0&&pair[0]<=100&&pair[1]>=0&&pair[1]<=Math.floor(Date.now()/60000)+2))throw Error()
+   if(state&&(data.desks.length<state.length||state.some((p,i)=>data.desks[i][1]<p[1])))throw Error()
    state=data.desks;online=true
   }catch{online=false}
   finally{clearTimeout(timeout);reading=false;by('refresh').disabled=false;update()}
