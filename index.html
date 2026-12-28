@@ -60,7 +60,7 @@ footer a{color:var(--gold)}#deck{scroll-margin-top:12px}
 @media(max-width:1000px){main{max-width:800px}.grid{grid-template-columns:1fr;gap:14px}#picked{padding:16px}#assignment{min-height:auto}.rail{gap:12px}summary:after{content:'＋';color:var(--gold)}details[open] summary:after{content:'−'}#reels{margin-top:22px;padding-top:20px}}
 @media(max-width:650px){main{width:94%}.brand{font-size:1.22rem;gap:5px}.brand svg{width:30px}header{height:60px}nav{gap:10px;font-size:.8rem}nav a{gap:4px}nav svg{width:14px}#refresh{border:0;width:30px}#intro{padding:16px 0 14px;gap:5px}#intro .kicker{font-size:.61rem}h1{font-size:clamp(2.22rem,9.7vw,3.35rem)}#total{font-size:.85rem}#stamp{font-size:.72rem}
 .office{border-radius:13px}#room{overflow:hidden}#room canvas{width:108%;margin-left:-4%}#desks{position:absolute;inset:0 -4%}
-.chair{width:11.35%;height:15%;min-height:38px}.chair b{display:none;font-size:.72rem;padding:1px 4px;top:-3px}.chair.selected b,.chair:focus-visible b{display:block}
+.chair{width:11.35%;height:15%;min-height:38px}.chair b{display:none;font-size:.72rem;padding:1px 4px;top:-3px}#pan:not(.zoomed) .chair.selected b{display:none}.chair:focus-visible b{display:block}
 .roomfoot{padding:1px 7px 1px 11px;font-size:.75rem}.roomfoot span{gap:4px}.roomfoot svg{width:15px}#motion{font-size:.76rem}
 .deskhead{gap:9px}#portrait{width:51px;height:51px}#name{font-size:1.65rem}#role{font-size:.79rem}#picked{padding:13px 14px}#assignment{font-size:.91rem;margin:10px 0}.deskhead .icon{min-height:44px;width:44px}#list{max-height:325px}.films{grid-template-columns:1fr;gap:12px}.grid{gap:11px}#reels h2{margin-bottom:14px}footer{font-size:.77rem}#list button{gap:7px}#net:before{margin-right:4px}}
 @media(max-width:370px){.brand svg,nav svg,.roomfoot svg{display:none}nav{gap:8px}#picked{padding:11px}#net{font-size:.72rem}.deskhead{gap:6px}#stamp{font-size:.66rem}.deskhead .icon{width:40px}.roomfoot{font-size:.7rem}}
@@ -73,12 +73,12 @@ footer a{color:var(--gold)}#deck{scroll-margin-top:12px}
 @media(max-width:650px){
  #pan.zoomed{aspect-ratio:640/484}#pan.zoomed #room{width:201%}
  #pan.zoomed .chair b{display:block;top:-4%}#zoom{font-size:.76rem;padding:0 7px}
- #guide{font-size:0}#guide:before{content:'Pick a vampire';font-size:.78rem}
+ #guide{font-size:0}#guide:before{content:attr(data-selected);font-size:.78rem}
  #pan.zoomed+.roomfoot #guide:before{content:'Drag to explore'}
 }
 @media(max-width:340px){#guide:before,#pan.zoomed+.roomfoot #guide:before{font-size:.7rem}#motion,#zoom{padding:0 4px}}
-.chair.pair{width:9.5%;height:13%}.chair.pair b{padding-inline:4px}
-@media(max-width:650px){#pan.zoomed .chair.pair b{font-size:.63rem;padding-inline:2px}}
+.chair{width:13%;height:12.4%;min-height:0}.chair b{padding-inline:5px}
+@media(max-width:650px){#pan.zoomed .chair b{padding-inline:3px}}
 </style></head>
 <body><main id="top">
 <header><div class="brand"><svg viewBox="0 0 48 44" fill="currentColor" aria-hidden="true"><path d="M1 8 15 11 21 18 18 2 24 10 30 2 27 18 33 11 47 8 39 18 43 19 33 23 35 27 29 26 24 42 19 26 13 27 15 23 5 19 9 18Z"/><path d="m15 16 7 5-2 3zm18 0-7 5 2 3z" fill="#140e16"/></svg>Project Myth</div>
@@ -88,7 +88,7 @@ footer a{color:var(--gold)}#deck{scroll-margin-top:12px}
 <div class="grid">
 <section class="office" aria-label="Studio floor">
 <div id="pan"><div id="room"><canvas width="640" height="448" aria-hidden="true"></canvas><div id="desks"></div></div></div>
-<div class="roomfoot"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9 1l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></svg><span id="guide">Pick a vampire to see their desk</span></span><button id="zoom" aria-pressed="false">Zoom in</button><button id="motion">Pause motion</button></div>
+<div class="roomfoot"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9 1l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></svg><span id="guide" data-selected="Pick a vampire">Pick a vampire to see their desk</span></span><button id="zoom" aria-pressed="false">Zoom in</button><button id="motion">Pause motion</button></div>
 </section>
 <section class="rail" id="deck" aria-label="Desk reports">
 <div id="picked" style="--tint:#ffc47f">
@@ -131,7 +131,7 @@ const briefs=[
  'Make the night shift map, desk reports and gameplay easy to use on a phone.',
  'Write three shopping songs, two wardrobe tracks and a theme for uBlood Eats.',
  'Balance the six new songs and listen for rough transitions on repeat.',
- 'Check how sleeves move in the hands-behind-the-back poses. Review outfit fit and movement alongside Rook.'
+ 'Check how sleeves move in the hands-behind-the-back poses. Review outfit fit and raised shoulders during the Masquerade.'
 ];
 (function office(){
 const by=id=>document.getElementById(id),canvas=document.querySelector('#room canvas')
@@ -411,9 +411,9 @@ function monitor(x,y,k,t,live,id){
 function desk(s,t){
  const {x,y,id,tint,active}=s,mirror=x>320||x===320&&id%2!==0
  const focus=id===(selected??0),skin=skins[id%8],k=active?tint:'#8e7899'
- c.save();c.translate(x,y);if(id===12||id===16)c.scale(.8,.8);if(mirror)c.scale(-1,1)
+ c.save();c.translate(x,y);if(mirror)c.scale(-1,1)
  tile(0,5,54,focus?tint+'cf':'#10081c60');tile(0,5,50,focus?'#641f46':'#140c2288')
- if(focus){tile(0,5,48,tint+'66');tile(0,5,46,'#381832')}
+ if(focus){tile(0,5,49,tint);tile(0,5,46,'#381832')}
  oval(1,12,39,11,'#0c091993')
  for(let i=0;i<2;i++){
   const x=i?0:-22
@@ -476,15 +476,19 @@ function desk(s,t){
   box(-24,-8,6,5,ink);box(-23,-7,4,3,rose);box(-22,-4,2,4,gold);box(-24,-1,6,1,shine)
  }
  if(active||focus){
-  const high=-46+Math.round(1.5*Math.sin(.3*t))
+  const high=-43+Math.round(1.5*Math.sin(.3*t))
   gem(-7,high,4,ink);gem(-7,high,3,active?'#74ffd2':tint);gem(-7,high,1,ivory)
  }
  c.restore()
 }
 
+// The floor plan is independent of roster order and saved report slots.
+const floorPlan=[
+ [320,141], [390,171], [452,202], [548,259], [250,171], [320,202], [434,259], [388,343], [188,202], [320,259], [188,316], [452,316], [92,259], [252,343], [320,316], [320,375], [206,259]
+]
 const seats=roster.map(([role,name,tint],id)=>{
- const a=id%4,b=id>>2,pair=id===12||id===16,x=pair?(id===12?75:137):320+(a-b)*70,y=pair?253:156+(a+b)*34
- const btn=document.createElement('button');btn.style.left=x/6.4+'%';btn.style.top=(y-6)/4.48+'%';btn.className=pair?'chair pair':'chair';btn.style.setProperty('--tint',tint);btn.innerHTML='<b>'+name+'</b>';btn.onclick=()=>choose(id);by('desks').append(btn)
+ const [x,y]=floorPlan[id]
+ const btn=document.createElement('button');btn.style.left=x/6.4+'%';btn.style.top=(y-6)/4.48+'%';btn.className='chair';btn.style.setProperty('--tint',tint);btn.innerHTML='<b>'+name+'</b>';btn.onclick=()=>choose(id);by('desks').append(btn)
  return {role,name,tint,x,y,id,btn}
 })
 const order=seats.slice().sort((a,b)=>a.y-b.y)
@@ -549,7 +553,7 @@ function update(){
   }
   s.btn.classList.toggle('asleep',!s.active)
   if(chosen){
-   by('picked').style.setProperty('--tint',s.tint);write(by('name'),s.name);write(by('role'),s.role)
+   by('picked').style.setProperty('--tint',s.tint);by('guide').dataset.selected=s.name;write(by('name'),s.name);write(by('role'),s.role)
    write(by('phase'),phase);by('phase').classList.toggle('active',s.active);write(by('percent'),progress)
    by('progress').style.width=percent+'%';write(by('detail'),minute?(online?'Reported ':'Last known · ')+stamp(minute):'Waiting for a desk report')
    write(by('brief'),s.active?'Active desk · Phase brief':'Phase brief');write(by('task'),briefs[s.id]);portrait(s.id,by('portrait'))
