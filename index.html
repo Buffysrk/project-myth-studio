@@ -77,12 +77,14 @@ footer a{color:var(--gold)}#deck{scroll-margin-top:12px}
  #pan.zoomed+.roomfoot #guide:before{content:'Drag to explore'}
 }
 @media(max-width:340px){#guide:before,#pan.zoomed+.roomfoot #guide:before{font-size:.7rem}#motion,#zoom{padding:0 4px}}
+.chair.pair{width:9.5%;height:13%}.chair.pair b{padding-inline:4px}
+@media(max-width:650px){#pan.zoomed .chair.pair b{font-size:.63rem;padding-inline:2px}}
 </style></head>
 <body><main id="top">
 <header><div class="brand"><svg viewBox="0 0 48 44" fill="currentColor" aria-hidden="true"><path d="M1 8 15 11 21 18 18 2 24 10 30 2 27 18 33 11 47 8 39 18 43 19 33 23 35 27 29 26 24 42 19 26 13 27 15 23 5 19 9 18Z"/><path d="m15 16 7 5-2 3zm18 0-7 5 2 3z" fill="#140e16"/></svg>Project Myth</div>
 <nav aria-label="Studio links"><a href="#reels"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l11-7Z"/></svg>Gameplay</a>
 <span id="net" role="status">Connecting</span><button id="refresh" class="icon" aria-label="Refresh desk activity"><svg viewBox="0 0 24 24"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.2 8.2 0 0 0-15-2M4 14a8.2 8.2 0 0 0 15 2"/></svg></button></nav></header>
-<div id="intro" class="row"><div><div class="kicker">Studio activity</div><h1>Night shift</h1></div><div id="activity"><div id="total">16 desks</div><p id="stamp">Waiting for a report</p></div></div>
+<div id="intro" class="row"><div><div class="kicker">Studio activity</div><h1>Night shift</h1></div><div id="activity"><div id="total">17 desks</div><p id="stamp">Waiting for a report</p></div></div>
 <div class="grid">
 <section class="office" aria-label="Studio floor">
 <div id="pan"><div id="room"><canvas width="640" height="448" aria-hidden="true"></canvas><div id="desks"></div></div></div>
@@ -96,7 +98,7 @@ footer a{color:var(--gold)}#deck{scroll-margin-top:12px}
 <p id="assignment"><small class="kicker" id="brief">Phase brief</small><span id="task"></span></p>
 <div aria-live="polite" aria-atomic="true" id="deskstatus"><div class="row"><span id="phase"></span><strong id="percent"></strong></div>
 <div class="bar"><i id="progress"></i></div><span id="detail">Waiting for a report</span></div></div>
-<details open><summary>Team <small id="count">16 desks</small></summary><div id="list"></div><p class="note">Desk briefs describe the phase. Activity comes from the latest report.</p></details>
+<details open><summary>Team <small id="count">17 desks</small></summary><div id="list"></div><p class="note">Desk briefs describe the phase. Activity comes from the latest report.</p></details>
 </section></div>
 <section id="reels" aria-labelledby="film-title"><p class="kicker">Silent gameplay</p><h2 id="film-title">From the playtest</h2>
 <div class="films">
@@ -110,25 +112,26 @@ const roster=[
  ['Model Dev','Cinder','#ec874a'],['Stage Dev','Noct','#58cebe'],['Sound Dev','Echo','#8ba8f8'],
  ['Character Dev','Selene','#f0cbbe'],['Gameplay Dev','Jett','#78c2fd'],['Tools Dev','Pip','#ea87be'],
  ['QA','Ward','#8fd59e'],['Model Inspector','Iris','#bb92ed'],['Stage Inspector','Vale','#fdd765'],['Fun Dev','Rook','#ff6255'],
- ['UI Dev','Lux','#70e4db'],['Music Dev','Sonata','#e19ec6'],['Sound Technician','Dex','#5eead6']
+ ['UI Dev','Lux','#70e4db'],['Music Dev','Sonata','#e19ec6'],['Sound Technician','Dex','#5eead6'],['Risqué QA','Velvet','#ff80ba']
 ];
 const briefs=[
- 'Plan the path from City 22 through combat and district playtests.',
- 'Bring the first homes together with the new combat and travel features.',
+ 'Plan the District Trials playtests and review how the changes work together.',
+ 'Keep the music, shops and controller actions working across the city.',
  'Explore silhouettes for the marsh, the ballroom and the derby.',
- 'Shape the contrast between a box racer, a beetle and a monster truck.',
- 'Build the marsh and entertainment trips, including a better view of the derby.',
- 'Explore how the marsh and the crowded arena should sound.',
- 'Shape three fighting styles and keep passengers recognisable in the boot.',
- 'Balance grabs and the chance to counter them after a parry.',
- 'Connect desk activity to the Night Shift views on desktop and mobile.',
- 'Check return trips, combat controls and safe recovery between trials.',
+ 'Shape the contrast between the box racer, the beetle and the monster truck.',
+ 'Frame the two uBlood Eats workers over the customer’s shoulder.',
+ 'Check how the street music gives way to a shop or a pair of headphones.',
+ 'Check how five headphone designs sit on different characters.',
+ 'Tune how muddy water, repeated hits and hard landings wear down clothes.',
+ 'Keep all 17 desk reports in sync on desktop and mobile.',
+ 'Test the sound technician’s reward, shop purchases and saved outfits.',
  'Look for clipping around passengers, limbs and different car bodies.',
  'Review sightlines in the ballroom, the marsh and the derby stands.',
  'Play through the new activities and flag rough spots in the controls.',
- 'Make the Night Shift map, reports and gameplay easy to use on a phone.',
- 'Explore a musical identity for a midnight dance contest.',
- 'Review the balance of voices, impacts and crowd noise.'
+ 'Make the night shift map, desk reports and gameplay easy to use on a phone.',
+ 'Write three shopping songs, two wardrobe tracks and a theme for uBlood Eats.',
+ 'Balance the six new songs and listen for rough transitions on repeat.',
+ 'Check how sleeves move in the hands-behind-the-back poses. Review outfit fit and movement alongside Rook.'
 ];
 (function office(){
 const by=id=>document.getElementById(id),canvas=document.querySelector('#room canvas')
@@ -320,7 +323,7 @@ function paintRoom(){
 const background=paintRoom()
 
 const skins=['#f2ba9e','#ba8075','#ffe1ca','#b6755d','#e3a987','#f7c9ba','#805248','#f7d7c4']
-const hair=['#be683f','#804555','#c194db','#a5412e','#174c57','#48649f','#e1d8db','#20253e','#c65a91','#5c4c55','#6e487b','#ecbc68','#6b1c34','#387184','#c892ac','#302639']
+const hair=['#be683f','#804555','#c194db','#a5412e','#174c57','#48649f','#e1d8db','#20253e','#c65a91','#5c4c55','#6e487b','#ecbc68','#6b1c34','#387184','#c892ac','#302639','#822550']
 function vampire(id,x,y,active,t,portrait){
  const accent=roster[id][2],skin=skins[id%8],mane=hair[id],up=active?Math.round(Math.sin(t*.49+id)):1
  const p=y+up,h=x+Math.round((id%5-2)*.5)
@@ -333,7 +336,7 @@ function vampire(id,x,y,active,t,portrait){
   if(id%3!==0)box(h+s*11,p+3,1,3,shine)
  }
  gem(x,y+16,3,gold);gem(x,y+16,2,rose)
- if([2,4,6,8,10,13,14].includes(id)){
+ if([2,4,6,8,10,13,14,16].includes(id)){
   box(h-11,p-5,23,21,ink);box(h-10,p-6,21,20,mane);box(h-11,p+5,4,10,mane)
   box(h+7,p+4,5,10,mane);box(h+10,p+9,3,3,accent)
  }
@@ -408,7 +411,7 @@ function monitor(x,y,k,t,live,id){
 function desk(s,t){
  const {x,y,id,tint,active}=s,mirror=x>320||x===320&&id%2!==0
  const focus=id===(selected??0),skin=skins[id%8],k=active?tint:'#8e7899'
- c.save();c.translate(x,y);if(mirror)c.scale(-1,1)
+ c.save();c.translate(x,y);if(id===12||id===16)c.scale(.8,.8);if(mirror)c.scale(-1,1)
  tile(0,5,54,focus?tint+'cf':'#10081c60');tile(0,5,50,focus?'#641f46':'#140c2288')
  if(focus){tile(0,5,48,tint+'66');tile(0,5,46,'#381832')}
  oval(1,12,39,11,'#0c091993')
@@ -433,7 +436,15 @@ function desk(s,t){
  prism(-9,-14,43,22,7,'#a35b4f','#6c343d','#412539','#f0a169')
  prism(-9,-14,40,20,0,'#754047',null,null,brass)
  for(let i=0;i<5;i++)box(-28+i*8,0+i*4,2,2,gold)
- if(id===2||id===11){
+ if(id===16){
+  // The fitting mirror has a brass frame and a little velvet curtain.
+  box(16,-15,3,23,brass);oval(17,6,8,3,ink);oval(17,5,6,2,gold)
+  oval(17,-13,12,15,ink);oval(17,-13,10,13,gold);oval(17,-13,8,11,'#382c52')
+  oval(17,-15,4,4,'#ae82be');oval(17,-8,6,4,'#ae82be')
+  line(12,-13,20,-21,'#ffd7e5');line(16,-11,21,-16,ivory)
+  gem(17,-26,3,ink);gem(17,-26,2,rose)
+  if(active)gem(11,-19,1+Math.round(Math.sin(.32*t)),shine)
+ }else if(id===2||id===11){
   for(let i=0;i<2;i++){let x=-10+i*15,y=-8+i*6;prism(x,y,13,12,1,ivory,'#c98975',brass,shine);line(x-5,y+5,x+5,y+8,brass);line(x-2,y+9,x+4,y+4,'#b35362')}
   line(0,1,8,-12,ink,2);gem(9,-12,2,tint)
  }else if(id===15||id===14){
@@ -472,8 +483,8 @@ function desk(s,t){
 }
 
 const seats=roster.map(([role,name,tint],id)=>{
- const a=id%4,b=id>>2,x=320+(a-b)*70,y=156+(a+b)*34
- const btn=document.createElement('button');btn.style.left=x/6.4+'%';btn.style.top=(y-6)/4.48+'%';btn.className='chair';btn.style.setProperty('--tint',tint);btn.innerHTML='<b>'+name+'</b>';btn.onclick=()=>choose(id);by('desks').append(btn)
+ const a=id%4,b=id>>2,pair=id===12||id===16,x=pair?(id===12?75:137):320+(a-b)*70,y=pair?253:156+(a+b)*34
+ const btn=document.createElement('button');btn.style.left=x/6.4+'%';btn.style.top=(y-6)/4.48+'%';btn.className=pair?'chair pair':'chair';btn.style.setProperty('--tint',tint);btn.innerHTML='<b>'+name+'</b>';btn.onclick=()=>choose(id);by('desks').append(btn)
  return {role,name,tint,x,y,id,btn}
 })
 const order=seats.slice().sort((a,b)=>a.y-b.y)
@@ -546,7 +557,7 @@ function update(){
  }
  write(by('stamp'),latest?stamp(latest):'Waiting for a report')
  write(by('count'),online?count+' active · '+(seats.length-count)+' quiet':seats.length+' desks')
- write(by('total'),online?count+' of '+seats.length+' active':'16 desks')
+ write(by('total'),online?count+' of '+seats.length+' active':seats.length+' desks')
  if(!reading){write(by('net'),!online?'Offline':Date.now()-latest*60000>=240000?'Quiet':'Connected');by('net').classList.toggle('ok',online)}
  draw()
 }
@@ -558,8 +569,8 @@ function update(){
    const r=await fetch(feed+'?t='+Math.floor(Date.now()/30000),{signal:controller.signal,cache:'no-store',credentials:'omit'})
    if(!r.ok)throw Error()
    const data=await r.json()
-   // A cached 15-desk response can arrive before the first report for Dex.
-   if(data?.v!==1||!Array.isArray(data.desks)||![15,seats.length].includes(data.desks.length)||
+   // Cached reports can predate Dex or Velvet.
+   if(data?.v!==1||!Array.isArray(data.desks)||![15,16,seats.length].includes(data.desks.length)||
       !data.desks.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(Number.isSafeInteger)&&pair[0]>=0&&pair[0]<=100&&pair[1]>=0&&pair[1]<=Math.floor(Date.now()/60000)+2))throw Error()
    if(state&&(data.desks.length<state.length||state.some((p,i)=>data.desks[i][1]<p[1])))throw Error()
    state=data.desks;online=true
@@ -583,7 +594,7 @@ function draw(){
 }
 function motion(){by('motion').textContent=paused?'Play motion':'Pause motion'}
 by('motion').onclick=()=>{paused=!paused;motion()}
-by('prev').onclick=()=>choose(((selected??0)+15)%16);by('next').onclick=()=>choose(((selected??0)+1)%16)
+by('prev').onclick=()=>choose(((selected??0)+seats.length-1)%seats.length);by('next').onclick=()=>choose(((selected??0)+1)%seats.length)
 for(const film of document.querySelectorAll('video'))film.addEventListener('play',()=>{for(const other of document.querySelectorAll('video'))if(other!==film)other.pause()})
 window.addEventListener('hashchange',()=>{
  const desk=seats.find(s=>'#'+s.name.toLowerCase()===location.hash.toLowerCase())
