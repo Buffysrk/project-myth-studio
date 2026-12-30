@@ -84,12 +84,27 @@ footer a{color:var(--gold)}#deck{scroll-margin-top:12px}
 #finn button{margin-top:16px;color:#241322;background:var(--gold);border:0;font-weight:700;padding:10px 16px;min-height:44px;border-radius:10px}
 #finn figcaption{padding:4px}#finn .kicker{letter-spacing:.1em}
 @media(max-width:720px){#finn{grid-template-columns:1fr;gap:10px}#finn h3{margin:6px 0}#finn button{width:100%}.films{grid-template-columns:1fr}}
+#updates{background:linear-gradient(110deg,#281a2b,#191623);border:1px solid var(--edge);padding:16px 20px;margin:0 0 20px;border-radius:12px}
+#updates h2{font-size:1.55rem}#updates .row{flex-wrap:wrap;gap:5px 12px}
+#updates .row a{color:var(--gold);font-size:.85rem;text-decoration:none}
+#news{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+#news button{display:grid;grid-template-rows:auto 1fr auto auto;gap:5px;background:#130f1c;border:1px solid #443244;text-align:left;border-radius:6px;padding:10px 14px}
+#news button:hover,#news button:focus-visible{border-color:var(--tone);background:#2d1f32}
+#news strong{display:flex;justify-content:space-between;color:var(--tone);font-size:.95rem}
+#news span{font-size:.86rem}#news small,#reportState{color:var(--soft);font-size:.77rem}
+#news i{height:4px;display:block;background:#462e41;margin-top:2px}#news i i{background:var(--tone);margin:0}
+#reportState{margin-top:10px}
+@media(max-width:750px){#news{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}#updates{padding:12px;margin-bottom:14px}#news button{padding:7px 9px;gap:3px}#news small{font-size:.7rem}#news span{font-size:.78rem}#news strong{font-size:.82rem}#updates h2{font-size:1.33rem}}
 </style></head>
 <body><main id="top">
 <header><div class="brand"><svg viewBox="0 0 48 44" fill="currentColor" aria-hidden="true"><path d="M1 8 15 11 21 18 18 2 24 10 30 2 27 18 33 11 47 8 39 18 43 19 33 23 35 27 29 26 24 42 19 26 13 27 15 23 5 19 9 18Z"/><path d="m15 16 7 5-2 3zm18 0-7 5 2 3z" fill="#140e16"/></svg>Project Myth</div>
 <nav aria-label="Studio links"><a href="#reels"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l11-7Z"/></svg>Gameplay</a>
 <span id="net" role="status">Connecting</span><button id="refresh" class="icon" aria-label="Refresh desk activity"><svg viewBox="0 0 24 24"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.2 8.2 0 0 0-15-2M4 14a8.2 8.2 0 0 0 15 2"/></svg></button></nav></header>
 <div id="intro" class="row"><div><div class="kicker">Studio activity</div><h1>Night shift</h1></div><div id="activity"><div id="total">17 desks</div><p id="stamp">Waiting for a report</p></div></div>
+<section id="updates" aria-labelledby="newsTitle">
+<div class="row"><h2 id="newsTitle">Progress updates</h2><span class="kicker">Underworld · RC2</span><a href="#reels">See gameplay ↓</a></div>
+<div id="news"></div><p id="reportState" role="status">Waiting for the latest desk reports.</p>
+</section>
 <div class="grid">
 <section class="office" aria-label="Studio floor">
 <div id="pan"><div id="room"><canvas width="640" height="448" aria-hidden="true"></canvas><div id="desks"></div></div></div>
@@ -115,7 +130,7 @@ footer a{color:var(--gold)}#deck{scroll-margin-top:12px}
 <figure class="reel"><video controls playsinline muted preload="metadata" poster="reels/dojo.jpg" src="reels/dojo.mp4" aria-label="Fighting district playtest, silent"></video><figcaption><h3>The fighting district</h3><p>A palm strike, a flying knee and an icy landing in the first RC1 playtest.</p></figcaption></figure>
 <figure class="reel"><video controls playsinline muted preload="metadata" poster="reels/marsh.jpg?rc=d521d0e8" src="reels/marsh.mp4?rc=d521d0e8" aria-label="Marsh, Masquerade and derby playtest, silent"></video><figcaption><h3>From the marsh to the derby</h3><p>Watch the graves wake up, catch the Masquerade at 0:04 and head to the smashers’ starting grid in District Trials RC2.</p></figcaption></figure>
 </div></section>
-<footer>Desk briefs cover this phase. Progress is per assignment. Reports refresh every 30 seconds while open. A desk goes quiet after four minutes without a new report. Times are shown in the UK. <a href="#top">Back to the studio ↑</a></footer></main>
+<footer>Desk briefs cover this phase. Progress is per assignment. Reports refresh every 15 seconds while open. A desk goes quiet after four to five minutes without a new report. Times are shown in the UK. <a href="#top">Back to the studio ↑</a></footer></main>
 <script>
 const roster=[
  ['Project Manager','Mara','#ffc47f'],['Lead Dev','Lucien','#ec5884'],['Concept Designer','Sable','#dbabff'],
@@ -124,25 +139,78 @@ const roster=[
  ['QA','Ward','#8fd59e'],['Model Inspector','Iris','#bb92ed'],['Stage Inspector','Vale','#fdd765'],['Fun Dev','Rook','#ff6255'],
  ['UI Dev','Lux','#70e4db'],['Music Dev','Sonata','#e19ec6'],['Sound Technician','Dex','#5eead6'],['Risqué QA','Velvet','#ff80ba']
 ];
-const briefs=[
- 'Plan the District Trials playtests and review how the changes work together.',
- 'Keep the music, shops and controller actions working across the city.',
- 'Explore silhouettes for the marsh, the ballroom and the derby.',
- 'Shape the contrast between the box racer, the beetle and the monster truck.',
- 'Frame the two uBlood Eats workers over the customer’s shoulder.',
- 'Check how the street music gives way to a shop or a pair of headphones.',
- 'Check how five headphone designs sit on different characters.',
- 'Tune how muddy water, repeated hits and hard landings wear down clothes.',
- 'Keep all 17 desk reports in sync on desktop and mobile.',
- 'Test the sound technician’s reward, shop purchases and saved outfits.',
- 'Look for clipping around passengers, limbs and different car bodies.',
- 'Review sightlines in the ballroom, the marsh and the derby stands.',
- 'Play through the new activities and flag rough spots in the controls.',
- 'Make the night shift map, desk reports and gameplay easy to use on a phone.',
- 'Write three shopping songs, two wardrobe tracks and a theme for uBlood Eats.',
- 'Balance the six new songs and listen for rough transitions on repeat.',
- 'Check how sleeves move in the hands-behind-the-back poses. Review outfit fit and raised shoulders during the Masquerade.'
-];
+const topics=[
+ [
+  "Coordination",
+  "Plan the Underworld playtest and follow up on issues raised by the team."
+ ],
+ [
+  "Windows build",
+  "Keep the previous player and saved characters safe while checking the new build."
+ ],
+ [
+  "Portrait design",
+  "Study face shapes from several angles and keep the same features under each beard."
+ ],
+ [
+  "Beard styles",
+  "Shape six facial hair styles around the existing face, from stubble to a pointed beard."
+ ],
+ [
+  "Mansion",
+  "Break up the roof over the gallery and show where the rain gets in."
+ ],
+ [
+  "Rain ambience",
+  "Check how the house and outdoor weather sound together."
+ ],
+ [
+  "Collars and claws",
+  "Fit the Midnight Coat at short and long neck settings. Check the claws on both hands."
+ ],
+ [
+  "Controls",
+  "Check the creator controls and the walk from the bedroom to the stairs."
+ ],
+ [
+  "Desk updates",
+  "Follow progress on the PC and phone, including after the screen wakes."
+ ],
+ [
+  "Regression tests",
+  "Check fresh characters, saved profiles and trips between districts."
+ ],
+ [
+  "Model review",
+  "Compare the jaw, lips and ears on the same vampire with and without facial hair."
+ ],
+ [
+  "Stage review",
+  "Trace the drips from the broken roof down to the floor. Check the stairs are clear."
+ ],
+ [
+  "Playtest",
+  "Take Luna through the Maw and check the way home."
+ ],
+ [
+  "Creator frame",
+  "Check the garnet pixel borders around the menu and the character preview."
+ ],
+ [
+  "Creator music",
+  "Check the playlist while changing outfits and previewing a new vampire."
+ ],
+ [
+  "Audio review",
+  "Review the sound checks and flag where a listening pass is needed."
+ ],
+ [
+  "Costume review",
+  "Look at every outfit and base layer in motion. Check the fit around shoulders and hands."
+ ]
+]
+const briefs=topics.map(row=>row[1]);
+
 (function office(){
 const by=id=>document.getElementById(id),canvas=document.querySelector('#room canvas')
 let c=canvas.getContext('2d')
@@ -542,6 +610,25 @@ function choose(id){
  }
 }
 function write(node,text){if(node.textContent!==text)node.textContent=text}
+let newsKey=''
+function showNews(){
+ const latest=seats.filter(s=>state?.[s.id]?.[1]).sort((a,b)=>state[b.id][1]-state[a.id][1]||Number(b.active)-Number(a.active)).slice(0,4)
+ const key=latest.map(s=>s.id+':'+state[s.id]).join('|')
+ if(key!==newsKey){
+  newsKey=key
+  const focus=document.activeElement?.dataset.desk
+  const entries=latest.map(s=>{
+   const [percent,minute]=state[s.id],button=document.createElement('button')
+   button.dataset.desk=s.id;button.style.setProperty('--tone',s.tint)
+   button.innerHTML='<strong>'+s.name+'<b>'+percent+'%</b></strong><span>'+topics[s.id][0]+'</span><i><i style="width:'+percent+'%"></i></i><small>'+stamp(minute)+'</small>'
+   button.onclick=()=>{choose(s.id);by('deck').scrollIntoView({block:'nearest'});by('next').focus({preventScroll:true})}
+   return button
+  })
+  by('news').replaceChildren(...entries)
+  if(focus)entries.find(b=>b.dataset.desk===focus)?.focus({preventScroll:true})
+ }
+ write(by('reportState'),!online?(state?'Offline · showing the last known updates.':reading?'Checking for desk reports…':'Cannot reach the team. Tap refresh to try again.'):'Latest reports by desk. Choose one to see its assignment.')
+}
 function update(){
  const latest=state?Math.max(...state.map(p=>p[1])):0
  if(state&&selected===null&&latest){
@@ -551,7 +638,7 @@ function update(){
  let count=0
  for(const s of seats){
   const [percent,minute]=state?.[s.id]||[0,0],age=Date.now()-minute*60000
-  s.active=!!(online&&minute&&percent>0&&percent<100&&age>=-60000&&age<240000)
+  s.active=!!(online&&minute&&percent>0&&percent<100&&age>=-60000&&age<300000)
   if(s.active)count++
   const phase=!minute?'No report':!online?'Last report':percent===100?'Done':s.active?'Active':percent===0?'Queued':'Quiet'
   const progress=minute?percent+'%':'—',row=rows[s.id]
@@ -569,18 +656,19 @@ function update(){
    write(by('brief'),s.active?'Active desk · Phase brief':'Phase brief');write(by('task'),briefs[s.id]);portrait(s.id,by('portrait'))
   }
  }
+ showNews()
  write(by('stamp'),latest?stamp(latest):'Waiting for a report')
  write(by('count'),online?count+' active · '+(seats.length-count)+' quiet':seats.length+' desks')
  write(by('total'),online?count+' of '+seats.length+' active':seats.length+' desks')
  if(!reading){write(by('net'),!online?'Offline':Date.now()-latest*60000>=240000?'Quiet':'Connected');by('net').classList.toggle('ok',online)}
  draw()
 }
- async function sync(){
+ async function sync(force=false){
   if(reading||document.hidden)return
   reading=true;by('refresh').disabled=true;by('net').textContent='Checking'
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000)
   try{
-   const r=await fetch(feed+'?t='+Math.floor(Date.now()/30000),{signal:controller.signal,cache:'no-store',credentials:'omit'})
+   const r=await fetch(feed+'?t='+(force===true?Date.now():Math.floor(Date.now()/15000)),{signal:controller.signal,cache:'no-store',credentials:'omit'})
    if(!r.ok)throw Error()
    const data=await r.json()
    // Cached reports can predate Dex or Velvet.
@@ -621,9 +709,10 @@ by('copyFilm').onclick=async()=>{
  catch{location.hash='finn';by('copyFilm').textContent='Copy the address above'}
  setTimeout(()=>by('copyFilm').textContent='Copy clip link',3200)
 }
-by('refresh').onclick=sync
+by('refresh').onclick=()=>sync(true)
+window.addEventListener('pageshow',()=>sync(true))
 window.addEventListener('online',sync);window.addEventListener('offline',()=>{online=false;update()});document.addEventListener('visibilitychange',sync)
 motion();sync();update()
-setInterval(()=>{if(inView&&!paused&&!document.hidden){t++;draw()}},160);setInterval(update,5000);setInterval(sync,30000)
+setInterval(()=>{if(inView&&!paused&&!document.hidden){t++;draw()}},160);setInterval(update,5000);setInterval(sync,15000)
 })();
 </script></body></html>
