@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Visit the Project Myth studio for Underworld RC4, Luna’s new adventure, the Low Fade and the latest team progress.">
+<meta name="description" content="Check Project Myth’s progress, watch Luna at the street jukebox and hear three songs from Underworld RC5.">
 <meta name="theme-color" content="#100e1b"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; media-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
-<title>Project Myth · Underworld RC4 · Night Shift</title>
+<title>Project Myth · Underworld RC5 · Night Shift</title>
 <style>
 :root{color-scheme:dark;--ivory:#fff1de;--gold:#f6c488;--pink:#ff8caa;--mint:#7aedd0;--soft:#c0b6ce;--edge:#433448;--panel:#1b1627}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 17% 16%,#39192b66,transparent 46rem),#100e1b;color:var(--ivory);font:16px/1.5 system-ui,sans-serif;min-height:100vh}
@@ -95,31 +95,184 @@ footer a{color:var(--gold)}#deck{scroll-margin-top:12px}
 #news i{height:4px;display:block;background:#462e41;margin-top:2px}#news i i{background:var(--tone);margin:0}
 #reportState{margin-top:10px}
 @media(max-width:750px){#news{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}#updates{padding:12px;margin-bottom:14px}#news button{padding:7px 9px;gap:3px}#news small{font-size:.7rem}#news span{font-size:.78rem}#news strong{font-size:.82rem}#updates h2{font-size:1.33rem}}
-#latest{display:flex;align-items:center;gap:16px;text-decoration:none;padding:10px 0;margin-top:6px}
-#latest .art{position:relative;width:clamp(120px,22vw,205px);flex:none}
-#latest img{width:100%;height:auto;display:block;aspect-ratio:16 / 9;object-fit:cover;border-radius:7px;border:1px solid #814a69}
-#latest .watch{position:absolute;bottom:6px;left:7px;font-size:.8rem;color:#1f1131;background:var(--gold);width:28px;height:28px;display:grid;place-items:center;border-radius:50%;padding-left:2px}
-#latest strong{font:normal 1.68rem/1.17 Georgia,serif;display:block;margin:3px 0}
-#latest small,.release b{color:var(--mint);font:bold .73rem/1.5 system-ui;text-transform:uppercase;letter-spacing:.08em}
-#latest span span:last-child:not(.watch){font-size:.91rem;color:var(--soft)}
-#latest:hover strong,.release summary{color:var(--gold)}
-#news{margin-top:3px}
+/* The two featured releases share a shelf above the latest desk reports. */
+nav a:first-child{color:var(--mint)}
+#activity .status{display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:.84rem}
+#net{white-space:nowrap}
+.spotlight{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.spotlight>a{display:flex;align-items:center;gap:16px;text-decoration:none;min-width:0;background:#160f20;border:1px solid #513347;border-radius:9px;overflow:hidden}
+.spotlight>a>span+span{padding:12px 12px 12px 0}
+.spotlight>a:hover{border-color:var(--gold);background:#30172c}
+.teaser{display:block;position:relative;width:clamp(135px,19vw,230px);flex:none;aspect-ratio:16/9}
+.teaser img{width:100%;height:100%;object-fit:cover;display:block}
+.watch{position:absolute;bottom:6px;left:7px;font-size:.8rem;color:#1f1131;background:var(--gold);width:28px;height:28px;display:grid;place-items:center;border-radius:50%;padding-left:2px}
+.sleeve{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated}
+.sleeves{background:radial-gradient(ellipse at 50% 95%,#79305e,#241531 84%);overflow:hidden}
+.sleeves svg{position:absolute;width:45%;left:27.5%;top:10%;box-shadow:0 0 0 1px #d6a9c9,0 5px 12px #130918aa}
+.sleeves svg:first-child{transform:translate(-48%,9%) rotate(-12deg)}
+.sleeves svg:nth-child(2){transform:translate(48%,9%) rotate(12deg)}
+.spotlight strong{display:block;font:normal clamp(1.14rem,2.3vw,1.7rem)/1.15 Georgia,serif;letter-spacing:-.03em;margin:3px 0}
+.spotlight small,.release b{color:var(--mint);font:bold .72rem/1.5 system-ui;text-transform:uppercase;letter-spacing:.08em}
+#latest small{color:var(--pink)}
+.spotlight>a>span+span span{display:block;font-size:.85rem;color:var(--soft);line-height:1.4}
+.spotlight a:hover strong,.release summary{color:var(--gold)}
+@media(max-width:980px){
+ .spotlight{gap:8px;margin:10px 0}
+ .spotlight>a{display:block}
+ .spotlight>a>span+span{display:block;padding:7px 10px 9px}
+ .teaser{width:100%}
+ .spotlight>a>span+span span{display:none}
+ .spotlight strong{margin:1px 0 0}
+}
+@media(max-width:575px){
+ #intro{align-items:center}
+ #activity .status{display:block;font-size:.69rem;line-height:1.4}
+ #activity .status #net{font-size:inherit}
+ #refresh{width:36px}
+ .spotlight small{font-size:.61rem;letter-spacing:.055em;display:block}
+ .spotlight strong{font-size:clamp(1rem,4.55vw,1.3rem)}
+}
+@media(max-width:370px){
+ .spotlight>a>span+span{padding:7px}
+ .spotlight small{font-size:.56rem;letter-spacing:.025em}
+ .spotlight strong{font-size:.94rem}
+ #refresh svg{display:block}
+ #refresh{width:32px}
+}
+#listen{margin-top:32px;padding-top:22px;border-top:1px solid var(--edge)}
+#listen h2{font-size:clamp(2rem,3.2vw,3rem)}
+#listen .row{margin-bottom:16px;align-items:end}
+#listen a,#luna a{color:var(--gold);font-size:.85rem;text-decoration:none;min-height:44px;display:flex;align-items:center}
+#luna a{width:fit-content;margin-top:5px}
+#listen a:hover,#luna a:hover{text-decoration:underline}
+.jukebox{--tone:#ecb5ff;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:clamp(16px,2.3vw,40px);align-items:center;padding:clamp(16px,2.4vw,38px);border-radius:16px;border:1px solid #855379;background:radial-gradient(ellipse at top left,#6d316c77,transparent 60%),linear-gradient(155deg,#251534,#161324 82%);box-shadow:0 14px 33px #0b071755}
+.jukebox[data-cut="1"]{--tone:#ffb16c;background:radial-gradient(ellipse at top left,#b0204670,transparent 60%),#1d1324}
+.jukebox[data-cut="2"]{--tone:#82f1da;background:radial-gradient(ellipse at top left,#16697088,transparent 60%),#13172b}
+#player{display:grid;grid-template-columns:minmax(0,37%) minmax(0,1fr);gap:12px clamp(12px,2.2vw,34px);align-items:center}
+#sleeve{border:1px solid var(--tone);padding:4px;background:#21122b;box-shadow:0 9px 16px #09051675}
+#trackTitle{font:normal clamp(1.8rem,3.45vw,3.65rem)/1.04 Georgia,serif;letter-spacing:-.04em;padding:4px 0 15px;overflow-wrap:anywhere}
+#trackContext{color:var(--tone);letter-spacing:.1em;line-height:1.45}
+.buttons{display:flex;align-items:center;gap:8px}
+.buttons button{display:grid;place-items:center;min-width:44px;height:44px;border-radius:50%;color:var(--tone)}
+.buttons button:hover{background:#ffffff14}
+#toggleRecord{background:var(--tone);width:56px;height:56px;color:#160d20}
+#toggleRecord:hover{filter:brightness(1.16)}
+.buttons svg{fill:currentColor;width:23px;height:23px}
+#toggleRecord svg{width:29px;height:29px}
+.resting,.on .playing{display:none}.on .resting{display:block}
+.clock{grid-column:1/-1;display:flex;align-items:center;gap:10px;color:var(--soft);font:600 .83rem ui-monospace,Consolas,monospace}
+#seek{--fill:0%;min-width:0;width:100%;height:44px;margin:0;cursor:pointer;appearance:none;-webkit-appearance:none;background:linear-gradient(to right,var(--tone) var(--fill),#574260 var(--fill)) center/100% 5px no-repeat}
+#seek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:14px;height:18px;background:var(--tone);border:2px solid #1c112c}
+#seek::-moz-range-thumb{width:12px;height:16px;background:var(--tone);border:2px solid #1c112c;border-radius:0}
+#musicError{grid-column:1/-1;font-size:.86rem;color:var(--pink)}
+#musicError:empty{display:none}
+#trackList{display:grid;gap:5px}
+#trackList button{display:grid;grid-template-columns:44px minmax(0,1fr) 18px auto;gap:12px;align-items:center;padding:8px 12px;text-align:left;background:#100d1c88;border:1px solid var(--edge);border-radius:8px}
+#trackList button:hover{border-color:var(--soft)}
+#trackList [aria-current=true]{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,#161022);color:var(--tone)}
+#trackList strong,#trackList small{display:block;line-height:1.4}
+#trackList small{color:var(--soft);font-size:.78rem}
+.length{font:normal .87rem ui-monospace,Consolas,monospace}
+.pulse{display:flex;align-items:end;gap:2px;height:18px;visibility:hidden}
+.on [aria-current] .pulse{visibility:visible}
+.pulse i{background:var(--tone);width:4px;height:80%;transform-origin:bottom;animation:eq .62s steps(4) infinite alternate}
+.pulse i:nth-child(2){height:100%;animation-delay:-.5s}.pulse i:nth-child(3){height:62%;animation-delay:-.8s}
+@keyframes eq{to{transform:scaleY(.35)}}
+@media(prefers-reduced-motion:reduce){.pulse i{animation:none}}
+#shareMusic{margin-top:12px;background:var(--tone);color:#151025;font-weight:700;border-radius:10px;width:100%}
+#shareMusic:hover{filter:brightness(1.14)}
+.release{min-height:0}
+@media(max-width:860px){
+ .jukebox{grid-template-columns:minmax(0,1fr);gap:8px}
+ #listen{margin-top:22px;padding-top:18px}
+ #listen .row{margin-bottom:12px}
+ #sleeve{max-width:200px}
+ #trackTitle{font-size:clamp(1.5rem,6.7vw,2.7rem)}
+ #player{gap:4px 16px;grid-template-columns:min(37%,200px) minmax(0,1fr)}
+ #listen .kicker{font-size:.65rem;letter-spacing:.08em}
+ #luna a{margin:4px auto 0}
+}
+@media(max-width:480px){
+ .jukebox{padding:13px}
+ #listen .row{gap:6px}
+ #listen .kicker{font-size:.6rem;letter-spacing:.05em}
+ #listen a{font-size:.75rem}
+ .buttons{gap:4px}
+ #toggleRecord{width:48px;height:48px}
+ #toggleRecord svg{width:24px;height:24px}
+ #trackTitle{padding:4px 0 7px}
+ #trackList button{grid-template-columns:39px minmax(0,1fr) 16px auto;gap:8px;font-size:.94rem;padding:8px}
+ #sleeve{padding:2px}
+ #player{gap:4px 12px}
+}
+@media(max-width:365px){
+ #player{grid-template-columns:36% minmax(0,1fr);gap:3px 10px}
+ #trackList button{font-size:.87rem;gap:6px}
+ .buttons{gap:1px}
+ #trackTitle{font-size:1.33rem}
+ #listen a{font-size:.71rem}
+}
 .release{grid-column:1/-1;background:var(--panel);border:1px solid var(--edge);border-radius:13px;padding:7px 16px}
 .release summary{font-weight:700;min-height:44px}
 .release>div{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 0}
 .release p{font-size:.95rem;line-height:1.55}
 .release b{display:block;margin-bottom:4px}
-@media(max-width:635px){#updates .row a{display:none}#latest{gap:11px}#latest strong{font-size:1.17rem}#latest small{font-size:.61rem;letter-spacing:.04em}#latest span span:last-child:not(.watch){font-size:.76rem;line-height:1.4;display:block}.release>div{grid-template-columns:1fr}.release summary small{font-size:.75rem}}
-@media(max-width:365px){#latest .art{width:95px}#latest small{display:none}.release summary small{display:none}}
+@media(max-width:635px){.release>div{grid-template-columns:1fr}.release summary small{font-size:.75rem}}
+@media(max-width:365px){.release summary small{display:none}}
 </style></head>
-<body><main id="top">
+<body><svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<symbol id="violet" viewBox="0 0 48 48">
+ <path fill="#271340" d="M0 0h48v48H0z"/>
+ <path fill="#5d2876" d="M0 14h48v23H0z"/><path fill="#a94d97" d="M0 22h48v14H0z"/><path fill="#f08ca2" d="M0 28h48v7H0z"/>
+ <path fill="#ebb5ff" d="M20 5h9v1h3v2h2v2h2v3h1v8h-1v3h-2v2h-2v2h-3v1h-9v-1h-3v-2h-2v-2h-2v-3h-1v-8h1v-3h2V8h2V6h3z"/>
+ <path fill="#fff1d6" d="M20 6h8v1h3v2h2v3h1v6h-1v3h-2v2h-3v2h-8v-1h-3v-2h-2v-2h-2v-7h1v-3h2V8h4zM6 5h1v5H6zM4 7h5v1H4zM41 9h1v5h-1zM39 11h5v1h-5zM10 3h1v1h-1zM37 4h1v1h-1z"/>
+ <path fill="#271340" d="M14 13h5v1h2v1h2v-2h1v1h1v-1h1v2h2v-1h2v-1h5v1h-2v2h-1v2h-3v1h-2v1h-2v2h-1v-2h-2v-1h-2v-1h-3v-2h-1v-2h-2z"/>
+ <path fill="#492259" d="M0 25h4v-4h5v4h5v3h4v2h2v3h8v-4h3v-5h5v-4h6v5h6v10H0z"/>
+ <path fill="#170e2b" d="M0 17h2v3h2v4h2v6h2v-5h1v-4h1v-5h1v5h1v4h1v5h1v-2h2v4h4v2h8v-2h4v-3h3v-4h2v-5h1v-4h1v4h1v5h1v5h2V20h2v-4h1v-3h1v3h1v32H0z"/>
+ <path fill="#ffb08f" d="M2 26h1v3H2zM10 26h1v3h-1zM37 27h1v2h-1zM45 23h1v4h-1zM45 29h1v2h-1zM14 31h1v1h-1z"/>
+ <path fill="#75337f" d="M14 35h20v1H14zM9 38h18v1H9zM33 38h6v1h-6zM18 41h22v1H18zM3 43h17v1H3zM26 45h10v1H26z"/>
+ <path fill="#ff99bc" d="M19 35h12v1H19zM22 37h6v1h-6zM17 39h9v1h-9zM23 41h8v1h-8zM20 43h5v1h-5zM21 46h8v1h-8z"/>
+</symbol>
+<symbol id="salsa" viewBox="0 0 48 48">
+ <path fill="#471337" d="M0 0h48v48H0z"/>
+ <path fill="#bb2354" d="M0 11h48v28H0z"/><path fill="#ed4046" d="M0 19h48v15H0z"/>
+ <path fill="#ff9446" d="M0 1l24 23L13 0h6l5 24L29 0h9L24 24 48 3v9L24 24l24-6v6H0v-6l24 6L0 10z"/>
+ <path fill="#24102e" d="M0 33h48v15H0zM0 28h5v4H0zM41 30h7v2h-7zM1 38h6v1H1z"/>
+ <path fill="#200f2c" d="M7 9h30v7h-1v8h2v9h3v8H11v-8h1v-9h-2v-8H7z"/>
+ <path fill="#ffce52" d="M9 10h26v5H9zM13 35h26v4H13z"/>
+ <path fill="#93259e" d="M11 14h23v8h1v5h1v5h1v4H13v-6h1v-5h-1v-6h-2z"/>
+ <path fill="#e15acb" d="M13 14h2v5h-2zM15 19h2v5h-2zM16 25h2v7h-2zM15 32h2v4h-2z"/>
+ <path fill="#ffce52" d="M15 18h4v1h3v2h3v-2h3v-1h5v2h-2v2h-1v3h-3v2h-6v-2h-3v-3h-1v-2h-2z"/>
+ <path fill="#270e2f" d="M19 21h2v2h6v-2h2v7H19zM10 11h1v2h-1zM15 11h1v2h-1zM20 11h1v2h-1zM25 11h1v2h-1zM30 11h1v2h-1zM14 36h23v1H14z"/>
+ <path fill="#ff6062" d="M21 24h2v1h-2zM25 24h2v1h-2z"/>
+ <path fill="#fff3bf" d="M20 27h2v3h-2zM26 27h2v3h-2zM39 4h1v7h-1zM36 7h7v1h-7zM3 20h1v5H3zM1 22h5v1H1zM43 35h1v5h-1zM41 37h5v1h-5z"/>
+ <path fill="#ff9446" d="M6 42h3v1H6zM25 43h3v1h-3zM38 44h2v1h-2zM10 44h1v1h-1z"/>
+</symbol>
+<symbol id="glass" viewBox="0 0 48 48">
+ <path fill="#1c344e" d="M0 0h48v48H0z"/>
+ <path fill="#2d7886" d="M0 13h48v35H0z"/><path fill="#69c8c2" d="M0 19h48v29H0z"/>
+ <path fill="#ef8e9d" d="M7 6h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1H7v-1H5v-2H3v-2H2v-6h1V9h2V7h2z"/>
+ <path fill="#ffdbb4" d="M3 10h14v2H3zM1 15h18v1H1zM40 3h1v7h-1zM37 6h7v1h-7z"/>
+ <path fill="#153451" d="M0 27h4v-8h6v6h4v-9h4v32H0zM32 24h3V13h3v-2h1v2h2v7h4v-4h3v32H32z"/>
+ <path fill="#69c8c2" d="M6 22h2v6H6zM6 30h2v5H6zM37 16h2v9h-2zM37 27h2v5h-2zM44 22h1v8h-1z"/>
+ <path fill="#11172f" d="M0 38h9v-8h5v-9h3V9h3V4h3V1h2v3h3v5h3v12h3v15h7v-7h4v10h3v9H0z"/>
+ <path fill="#88efda" d="M18 11h1v30h-1zM29 11h1v30h-1zM21 6h1v9h-1zM26 6h1v9h-1zM14 29h2v14h-2zM32 29h2v14h-2zM17 44h14v1H17z"/>
+ <path fill="#e48c9e" d="M18 18h12v22H18z"/><path fill="#25445d" d="M19 19h10v20H19z"/>
+ <path fill="#ffddb9" d="M23 22h2v2h2v2h1v2h-2v-2h-1v8h-2v-8h-1v2h-2v-2h1v-2h2zM19 37h10v2H19zM2 41h2v3H2zM7 41h1v3H7zM43 33h1v3h-1zM39 42h1v3h-1z"/>
+</symbol>
+</defs></svg>
+<main id="top">
 <header><div class="brand"><svg viewBox="0 0 48 44" fill="currentColor" aria-hidden="true"><path d="M1 8 15 11 21 18 18 2 24 10 30 2 27 18 33 11 47 8 39 18 43 19 33 23 35 27 29 26 24 42 19 26 13 27 15 23 5 19 9 18Z"/><path d="m15 16 7 5-2 3zm18 0-7 5 2 3z" fill="#140e16"/></svg>Project Myth</div>
-<nav aria-label="Studio links"><a href="#reels"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l11-7Z"/></svg>Gameplay</a>
-<span id="net" role="status">Connecting</span><button id="refresh" class="icon" aria-label="Refresh desk activity"><svg viewBox="0 0 24 24"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.2 8.2 0 0 0-15-2M4 14a8.2 8.2 0 0 0 15 2"/></svg></button></nav></header>
-<div id="intro" class="row"><div><div class="kicker">Studio activity</div><h1>Night shift</h1></div><div id="activity"><div id="total">17 desks</div><p id="stamp">Waiting for a report</p></div></div>
+<nav aria-label="Studio links"><a href="#listen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 14V9a8 8 0 0 1 16 0v5M2 11h4v6H3l-1-1zM18 11h-4v6h3l1-1z"/></svg>Listen</a>
+<a href="#luna"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l11-7Z"/></svg>Watch</a><button id="refresh" class="icon" aria-label="Refresh desk activity"><svg viewBox="0 0 24 24"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.2 8.2 0 0 0-15-2M4 14a8.2 8.2 0 0 0 15 2"/></svg></button></nav></header>
+<div id="intro" class="row"><div><div class="kicker">Studio activity</div><h1>Night shift</h1></div><div id="activity"><div id="total">17 desks</div><div class="status"><span id="net" role="status">Connecting</span><p id="stamp">Waiting for a report</p></div></div></div>
 <section id="updates" aria-labelledby="newsTitle">
-<div class="row"><h2 id="newsTitle">Progress updates</h2><span class="kicker">Underworld · RC4</span><a href="#underworld">Watch RC4 ↓</a></div>
-<a id="latest" href="#underworld"><span class="art"><img src="reels/underworld-rc4.jpg" width="320" height="180" alt=""><span class="watch" aria-hidden="true">▶</span></span><span><small>Watch · 20 sec · Silent</small><strong>Luna &amp; the Maw</strong><span>Fresh cuts, a magical feud and one very spicy packet.</span></span></a>
+<div class="row"><h2 id="newsTitle">Progress updates</h2><span class="kicker">Underworld · RC5</span></div>
+<div class="spotlight">
+<a id="latest" href="#luna"><span class="teaser"><img src="reels/luna-salsa.jpg" width="320" height="180" alt=""><span class="watch" aria-hidden="true">▶</span></span><span><small>Watch · Sound on</small><strong>Luna sings along</strong><span>The new Goreitoes Salsa advert, with a little help from a fairy.</span></span></a>
+<a id="recordLink" href="#listen"><span class="teaser sleeves"><svg aria-hidden="true" class="sleeve" viewBox="0 0 48 48" shape-rendering="crispEdges"><use  href="#glass"/></svg><svg aria-hidden="true" class="sleeve" viewBox="0 0 48 48" shape-rendering="crispEdges"><use  href="#salsa"/></svg><svg aria-hidden="true" class="sleeve" viewBox="0 0 48 48" shape-rendering="crispEdges"><use  href="#violet"/></svg></span><span><small>Listen · 3 tracks</small><strong>After hours</strong><span>From Violet Hour in the fitting room to Glass Elevator at The Vein.</span></span></a>
+</div>
 <div id="news"></div><p id="reportState" role="status">Waiting for the latest desk reports.</p>
 </section>
 <div class="grid">
@@ -137,8 +290,44 @@ footer a{color:var(--gold)}#deck{scroll-margin-top:12px}
 <div class="bar"><i id="progress"></i></div><span id="detail">Waiting for a report</span></div></div>
 <details open><summary>Team <small id="count">17 desks</small></summary><div id="list"></div><p class="note">Desk briefs describe the phase. Activity comes from the latest report.</p></details>
 </section></div>
+<section id="listen" aria-labelledby="music-title">
+<div class="row"><div><p class="kicker">Underworld RC5　/　Soundtrack</p><h2 id="music-title">After hours</h2></div><a href="#luna">Watch Luna ↓</a></div>
+<div class="jukebox">
+<div id="player">
+ <div id="sleeve"><svg aria-hidden="true" class="sleeve" viewBox="0 0 48 48" shape-rendering="crispEdges"><use id="recordArt" href="#violet"/></svg></div>
+ <div id="transport">
+ <div aria-live="polite" aria-atomic="true"><p class="kicker" id="trackContext">Fitting room · 80 BPM</p><h3 id="trackTitle">Violet Hour</h3></div>
+ <div class="buttons">
+ <button type="button" aria-label="Previous track" id="prevRecord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3v16H5zM19 4 8 12l11 8z"/></svg></button>
+ <button type="button" aria-label="Play Violet Hour" id="toggleRecord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z" class="playing"/><path d="M5 4h5v16H5zM14 4h5v16h-5z" class="resting"/></svg></button>
+ <button type="button" aria-label="Next track" id="nextRecord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h3v16h-3zM5 4l11 8-11 8z"/></svg></button>
+ </div></div>
+ <div class="clock"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="120" value="0" step="1" aria-label="Seek in Violet Hour" aria-valuetext="0:00 of 2:00"><span id="duration">2:00</span></div>
+ <audio id="record" src="records/violet-hour.mp3" preload="metadata"></audio>
+ <p id="musicError" role="status"></p>
+</div>
+<div id="queue">
+ <div id="trackList" role="group" aria-label="Play a track">
+  <button type="button" data-file="records/violet-hour.mp3" data-bpm="80" aria-label="Play Violet Hour" aria-current="true"><svg aria-hidden="true" class="sleeve" viewBox="0 0 48 48" shape-rendering="crispEdges"><use  href="#violet"/></svg><span><strong>Violet Hour</strong><small>Fitting room</small></span><span class="pulse" aria-hidden="true"><i></i><i></i><i></i></span><span class="length">2:00</span></button>
+  <button type="button" data-file="records/goreitoes-salsa.mp3" data-bpm="100" aria-label="Play Goreitoes Salsa" ><svg aria-hidden="true" class="sleeve" viewBox="0 0 48 48" shape-rendering="crispEdges"><use  href="#salsa"/></svg><span><strong>Goreitoes Salsa</strong><small>Street jukebox</small></span><span class="pulse" aria-hidden="true"><i></i><i></i><i></i></span><span class="length">0:48</span></button>
+  <button type="button" data-file="records/glass-elevator.mp3" data-bpm="84" aria-label="Play Glass Elevator" ><svg aria-hidden="true" class="sleeve" viewBox="0 0 48 48" shape-rendering="crispEdges"><use  href="#glass"/></svg><span><strong>Glass Elevator</strong><small>The Vein</small></span><span class="pulse" aria-hidden="true"><i></i><i></i><i></i></span><span class="length">1:46</span></button>
+ </div>
+ <button id="shareMusic" type="button" aria-live="polite">Copy music link</button>
+</div>
+</div>
+</section>
 <section id="reels" aria-labelledby="film-title"><p class="kicker">Underworld &amp; District Trials</p><h2 id="film-title">From the playtest</h2>
 <div class="films">
+<figure class="reel feature" id="luna">
+<video controls playsinline preload="metadata" poster="reels/luna-salsa.jpg" src="reels/luna-salsa.mp4" aria-label="Luna whistles along to Goreitoes Salsa" aria-describedby="luna-info"></video>
+<figcaption><p class="kicker">Underworld RC5　/　Sound on</p><h3>Luna sings along</h3><p id="luna-info">The street jukebox plays Goreitoes Salsa. Luna knows every whistle. Listen for the gaps she leaves before the hook comes back.</p>
+<button type="button" id="shareLuna" aria-live="polite">Copy Luna’s reel link</button>
+<a href="#listen">Listen to all three tracks ↑</a></figcaption>
+</figure>
+<details class="release"><summary>What’s new in RC5 <small>Playtest notes</small></summary>
+<div><p><b>Street jukeboxes</b> Find the violet play button near The Vein. Face it on foot and tap RB for a solo advert. Bring Luna to hear her take on the chorus. Press B to leave.</p>
+<p><b>Late set at The Vein</b> Glass Elevator moves to the club. The fitting room gets Violet Hour, a slow groove that keeps the pulse through the breakdown. Visit Torque for more tracks.</p></div>
+</details>
 <figure class="reel feature" id="underworld">
 <video controls playsinline muted preload="metadata" poster="reels/underworld-rc4.jpg" src="reels/underworld-rc4.mp4" aria-label="Underworld RC4. Silent reel of in-game stills showing the new look and Luna’s adventure."></video>
 <figcaption><p class="kicker">Underworld RC4　/　In-game stills</p><h3>Luna &amp; the Maw</h3><p>One snack, two rivals and a shortcut underground. See the Low Fade up close, then follow Luna to the Witch.</p>
@@ -146,7 +335,7 @@ footer a{color:var(--gold)}#deck{scroll-margin-top:12px}
 </figure>
 <details class="release"><summary>What’s new in RC4 <small>Playtest notes</small></summary>
 <div><p><b>In the mirror</b> Try Low Fade, one step left from Shaved. Pick Teezus, Mafox, Big-Paps, Jayne, Nazty or Fizz.</p>
-<p><b>On the turntable</b> The first two skips in a fresh fitting room play Glass Elevator and Milk Moon. Each menu song has its own control sounds.</p>
+<p><b>On the turntable</b> In RC4 the first two skips featured Glass Elevator and Milk Moon. Violet Hour takes the first track’s place in RC5. Each menu song has its own control sounds.</p>
 <p><b>On the street</b> Look for Vesper Repair vans, new shop signs and the violet Gore-i-toes posters. Bring Luna to a poster to hear her whistle along to Goreitoes Salsa in the game.</p>
 <p><b>After dark</b> Linger at the Witch’s table with Luna. Try grappling the undead, pick glowing fruit or ask at uBlood Eats about a secret import.</p></div>
 </details>
@@ -169,12 +358,12 @@ const roster=[
 ];
 const topics=[
  [
-  "Underworld RC4",
-  "The next playtest takes Luna from the Night Market to the Maw. The last imported snack stays safe until the way down is open."
+  "Underworld RC5",
+  "Follow Luna to the violet jukebox near The Vein. She’s got her own part in the new advert, and the last imported packet still has a date with the Maw."
  ],
  [
-  "Windows build",
-  "RC4 passed 651 automated checks and 21 Windows playtest routes. Controller feel is still up for player review."
+  "Club rotation",
+  "Glass Elevator moves to The Vein and stays available on headphones. Violet Hour joins the character creator and wardrobe."
  ],
  [
   "The Low Fade",
@@ -185,12 +374,12 @@ const topics=[
   "Frost and Ember now colour the curl tips. The short hair at the nape blends into the character’s skin tone."
  ],
  [
-  "Night Market signs",
-  "Follow the violet packets and bean tins through five areas. The red eye marks Vesper territory. Watch for the matching Vesper Repair vans."
+  "Street jukeboxes",
+  "Look for the violet play button beneath the speakers. Find one near The Vein or take the North Relief road through the Night Market."
  ],
  [
   "Luna’s whistle",
-  "Luna joins the advert with a whistle. Ask the Witch about the same snack to hear her much less enthusiastic reply."
+  "Luna whistles the new Goreitoes hook as she dances. Listen for it again when she eats a handful of crisps over your head."
  ],
  [
   "Six new names",
@@ -201,36 +390,36 @@ const topics=[
   "Bring Luna to the Witch and stay on foot near the table for 15 seconds. Close the book and let them finish their argument."
  ],
  [
-  "Save checks",
-  "The new hairstyle survives a save and a trip into the city. The under-counter pack returns if its journey to the Maw is interrupted."
+  "Record collection",
+  "Keep Glass Elevator in the same slot on existing headphones. Players who own Goreitoes Salsa get the new mix in its place."
  ],
  [
-  "Both ways down",
-  "One playtest took Luna to the Maw. Another used a packet carried by the player. Both opened the descent."
+  "Solo and duet",
+  "Try a street advert alone and let it end. Come back with Luna to catch the second chorus, then press B to leave."
  ],
  [
   "Four angles",
   "The side and rear views caught a protruding edge at the neck. A second fitting brought it in against the head."
  ],
  [
-  "Street details",
-  "Five snack boards, four bean adverts and local businesses share the roads. Look up for Rose Archive and Hexglass on shop walls."
+  "Room to dance",
+  "Leave a clear approach to each jukebox and room for the camera to glide in. Keep the bean tins, local businesses and Vesper signs along the route."
  ],
  [
   "Graveyard fights",
   "Zombies and skeletons can tumble, be grabbed and get carried across the marsh. The Witch’s fire gives vampires a reason to dodge."
  ],
  [
-  "Menu instruments",
-  "Each of the 12 menu songs gets its own sound when you move and a different reply when you confirm. Music off keeps a quiet click."
+  "Fitting room sounds",
+  "Violet Hour gets its own menu sounds. Use RB in the fitting room to change tracks and listen for the matching notes when you choose an outfit."
  ],
  [
-  "Three new tracks",
-  "Glass Elevator changes pace mid-song. Milk Moon starts with plucked strings. Goreitoes Salsa is the theme behind the violet posters."
+  "After hours",
+  "Violet Hour holds a slow pulse through the breakdown. The new Goreitoes Salsa takes the street at 100 BPM. Glass Elevator lives on at The Vein."
  ],
  [
-  "Listening pass",
-  "Both R&B tracks were levelled against the fitting room. The team also checked rapid scrolling, the quieter Witch cue and Luna’s whistle."
+  "Room for Luna",
+  "Leave space in the advert for Luna’s whistle and listen for the hook when the Maw opens. Check the mix against the fitting room and club."
  ],
  [
   "Hair and wardrobe",
@@ -725,21 +914,98 @@ function draw(){
 function motion(){by('motion').textContent=paused?'Play motion':'Pause motion'}
 by('motion').onclick=()=>{paused=!paused;motion()}
 by('prev').onclick=()=>choose(((selected??0)+seats.length-1)%seats.length);by('next').onclick=()=>choose(((selected??0)+1)%seats.length)
-for(const film of document.querySelectorAll('video'))film.addEventListener('play',()=>{for(const other of document.querySelectorAll('video'))if(other!==film)other.pause()})
+// A fresh tap starts every track. A clip and the jukebox never compete.
+const media=document.querySelectorAll('audio,video')
+for(const player of media)player.addEventListener('play',()=>{for(const other of media)if(other!==player&&!other.paused)other.pause()})
+function initPlayer(){
+ const record=by('record'),tracks=[...by('trackList').querySelectorAll('button')],toggle=by('toggleRecord')
+ const panel=record.closest('.jukebox'),seek=by('seek'),title=by('trackTitle'),notice=by('musicError')
+ let current=0,pending=null
+ function time(seconds){const n=Math.max(0,Math.floor(seconds));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+ function progress(){
+  const position=Math.min(+seek.max,pending??record.currentTime)
+  seek.value=String(position)
+  seek.style.setProperty('--fill',100*position/+seek.max+'%')
+  by('elapsed').textContent=time(position)
+  seek.setAttribute('aria-valuetext',time(position)+' of '+by('duration').textContent)
+ }
+ function syncButtons(){
+  const playing=!record.paused&&!record.ended
+  panel.classList.toggle('on',playing)
+  toggle.setAttribute('aria-label',(playing?'Pause ':'Play ')+title.textContent)
+  tracks.forEach((track,i)=>{
+   const label=track.querySelector('strong').textContent
+   track.setAttribute('aria-label',(playing&&i===current?'Pause ':'Play ')+label)
+   if(i===current)track.setAttribute('aria-current','true')
+   else track.removeAttribute('aria-current')
+  })
+ }
+ function start(){
+  notice.textContent=''
+  if(record.error)record.load()
+  if(record.ended)record.currentTime=0
+  const request=current
+  record.play().catch(err=>{
+    if(err.name==='AbortError'||request!==current)return
+    notice.textContent='Unable to start this track. Tap play to retry.'
+    syncButtons()
+  })
+ }
+ function togglePlay(){if(record.paused||record.ended)start();else record.pause()}
+ function select(i){
+  if(i===current){togglePlay();return}
+  record.pause()
+  current=i;pending=null
+  const track=tracks[i],length=track.querySelector('.length').textContent
+  panel.dataset.cut=i
+  by('recordArt').setAttribute('href',track.querySelector('use').getAttribute('href'))
+  title.textContent=track.querySelector('strong').textContent
+  by('trackContext').textContent=track.querySelector('small').textContent+' · '+track.dataset.bpm+' BPM'
+  by('duration').textContent=length
+  const [m,s]=length.split(':').map(Number)
+  seek.max=String(m*60+s)
+  seek.setAttribute('aria-label','Seek in '+title.textContent)
+  record.src=track.dataset.file
+  progress();syncButtons();start()
+ }
+ tracks.forEach((button,i)=>button.onclick=()=>select(i))
+ by('prevRecord').onclick=()=>select((current+tracks.length-1)%tracks.length)
+ by('nextRecord').onclick=()=>select((current+1)%tracks.length)
+ toggle.onclick=togglePlay
+ seek.addEventListener('input',()=>{
+   pending=+seek.value
+   if(record.readyState>=1){record.currentTime=pending;pending=null}
+   progress()
+ })
+ record.onloadedmetadata=()=>{
+  if(pending!==null){record.currentTime=pending;pending=null}
+  progress()
+ }
+ record.ontimeupdate=progress
+ for(const event of ['play','pause','ended'])record.addEventListener(event,syncButtons)
+ record.onerror=()=>{notice.textContent='Track unavailable. Check the connection and tap play to retry.';syncButtons()}
+}
+initPlayer()
 window.addEventListener('hashchange',()=>{
  const desk=seats.find(s=>'#'+s.name.toLowerCase()===location.hash.toLowerCase())
  if(desk)choose(desk.id)
 })
-for(const id of ['copyFilm','shareRC4']){
+for(const [id,target] of [['copyFilm','finn'],['shareRC4','underworld'],['shareLuna','luna'],['shareMusic','listen']]){
  const button=by(id),label=button.textContent
- const target=button.closest('figure').id
+ let reset
  button.onclick=async()=>{
   const link=new URL(location.href)
-  link.search=target==='underworld'?'?rc=underworld4':''
+  link.search=target==='underworld'?'?rc=underworld4':target==='finn'?'':'?rc=underworld5'
   link.hash=target
-  try{await navigator.clipboard.writeText(link.href);button.textContent='Clip link copied'}
-  catch{location.hash=target;button.textContent='Copy the address above'}
-  setTimeout(()=>button.textContent=label,3200)
+  clearTimeout(reset)
+  try{
+   await navigator.clipboard.writeText(link.href)
+   button.textContent=target==='listen'?'Music link copied':'Clip link copied'
+  }catch{
+   try{history.replaceState(null,'',link.href)}catch{location.hash=target}
+   button.textContent='Copy the address above'
+  }
+  reset=setTimeout(()=>button.textContent=label,3200)
  }
 }
 by('refresh').onclick=()=>sync(true)
