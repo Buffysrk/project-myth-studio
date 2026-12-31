@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Explore Project Myth’s vampire studio, check the latest desk reports and watch Finn and Willow at uBlood Eats, the dojo and the marsh.">
+<meta name="description" content="Visit the Project Myth studio for Underworld RC4, Luna’s new adventure, the Low Fade and the latest team progress.">
 <meta name="theme-color" content="#100e1b"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; media-src 'self'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
-<title>Project Myth · Night Shift</title>
+<title>Project Myth · Underworld RC4 · Night Shift</title>
 <style>
 :root{color-scheme:dark;--ivory:#fff1de;--gold:#f6c488;--pink:#ff8caa;--mint:#7aedd0;--soft:#c0b6ce;--edge:#433448;--panel:#1b1627}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 17% 16%,#39192b66,transparent 46rem),#100e1b;color:var(--ivory);font:16px/1.5 system-ui,sans-serif;min-height:100vh}
@@ -79,11 +79,11 @@ footer a{color:var(--gold)}#deck{scroll-margin-top:12px}
 @media(max-width:340px){#guide:before,#pan.zoomed+.roomfoot #guide:before{font-size:.7rem}#motion,#zoom{padding:0 4px}}
 .chair{width:13%;height:12.4%;min-height:0}.chair b{padding-inline:5px}
 @media(max-width:650px){#pan.zoomed .chair b{padding-inline:3px}}
-#finn{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center;padding:clamp(12px,1.6vw,22px);border:1px solid #875066;background:linear-gradient(124deg,#341b31,#1a1425);border-radius:18px;scroll-margin-top:12px}
-#finn h3{font-size:clamp(1.75rem,3vw,2.6rem);line-height:1.07;margin:10px 0 13px}
-#finn button{margin-top:16px;color:#241322;background:var(--gold);border:0;font-weight:700;padding:10px 16px;min-height:44px;border-radius:10px}
-#finn figcaption{padding:4px}#finn .kicker{letter-spacing:.1em}
-@media(max-width:720px){#finn{grid-template-columns:1fr;gap:10px}#finn h3{margin:6px 0}#finn button{width:100%}.films{grid-template-columns:1fr}}
+.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center;padding:clamp(12px,1.6vw,22px);border:1px solid #875066;background:linear-gradient(124deg,#341b31,#1a1425);border-radius:18px;scroll-margin-top:12px}
+.feature h3{font-size:clamp(1.75rem,3vw,2.6rem);line-height:1.07;margin:10px 0 13px}
+.feature button{margin-top:16px;color:#241322;background:var(--gold);border:0;font-weight:700;padding:10px 16px;min-height:44px;border-radius:10px}
+.feature figcaption{padding:4px}.feature .kicker{letter-spacing:.1em}
+@media(max-width:720px){.feature{grid-template-columns:1fr;gap:10px}.feature h3{margin:6px 0}.feature button{width:100%}.films{grid-template-columns:1fr}}
 #updates{background:linear-gradient(110deg,#281a2b,#191623);border:1px solid var(--edge);padding:16px 20px;margin:0 0 20px;border-radius:12px}
 #updates h2{font-size:1.55rem}#updates .row{flex-wrap:wrap;gap:5px 12px}
 #updates .row a{color:var(--gold);font-size:.85rem;text-decoration:none}
@@ -95,6 +95,22 @@ footer a{color:var(--gold)}#deck{scroll-margin-top:12px}
 #news i{height:4px;display:block;background:#462e41;margin-top:2px}#news i i{background:var(--tone);margin:0}
 #reportState{margin-top:10px}
 @media(max-width:750px){#news{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}#updates{padding:12px;margin-bottom:14px}#news button{padding:7px 9px;gap:3px}#news small{font-size:.7rem}#news span{font-size:.78rem}#news strong{font-size:.82rem}#updates h2{font-size:1.33rem}}
+#latest{display:flex;align-items:center;gap:16px;text-decoration:none;padding:10px 0;margin-top:6px}
+#latest .art{position:relative;width:clamp(120px,22vw,205px);flex:none}
+#latest img{width:100%;height:auto;display:block;aspect-ratio:16 / 9;object-fit:cover;border-radius:7px;border:1px solid #814a69}
+#latest .watch{position:absolute;bottom:6px;left:7px;font-size:.8rem;color:#1f1131;background:var(--gold);width:28px;height:28px;display:grid;place-items:center;border-radius:50%;padding-left:2px}
+#latest strong{font:normal 1.68rem/1.17 Georgia,serif;display:block;margin:3px 0}
+#latest small,.release b{color:var(--mint);font:bold .73rem/1.5 system-ui;text-transform:uppercase;letter-spacing:.08em}
+#latest span span:last-child:not(.watch){font-size:.91rem;color:var(--soft)}
+#latest:hover strong,.release summary{color:var(--gold)}
+#news{margin-top:3px}
+.release{grid-column:1/-1;background:var(--panel);border:1px solid var(--edge);border-radius:13px;padding:7px 16px}
+.release summary{font-weight:700;min-height:44px}
+.release>div{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 0}
+.release p{font-size:.95rem;line-height:1.55}
+.release b{display:block;margin-bottom:4px}
+@media(max-width:635px){#updates .row a{display:none}#latest{gap:11px}#latest strong{font-size:1.17rem}#latest small{font-size:.61rem;letter-spacing:.04em}#latest span span:last-child:not(.watch){font-size:.76rem;line-height:1.4;display:block}.release>div{grid-template-columns:1fr}.release summary small{font-size:.75rem}}
+@media(max-width:365px){#latest .art{width:95px}#latest small{display:none}.release summary small{display:none}}
 </style></head>
 <body><main id="top">
 <header><div class="brand"><svg viewBox="0 0 48 44" fill="currentColor" aria-hidden="true"><path d="M1 8 15 11 21 18 18 2 24 10 30 2 27 18 33 11 47 8 39 18 43 19 33 23 35 27 29 26 24 42 19 26 13 27 15 23 5 19 9 18Z"/><path d="m15 16 7 5-2 3zm18 0-7 5 2 3z" fill="#140e16"/></svg>Project Myth</div>
@@ -102,7 +118,8 @@ footer a{color:var(--gold)}#deck{scroll-margin-top:12px}
 <span id="net" role="status">Connecting</span><button id="refresh" class="icon" aria-label="Refresh desk activity"><svg viewBox="0 0 24 24"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.2 8.2 0 0 0-15-2M4 14a8.2 8.2 0 0 0 15 2"/></svg></button></nav></header>
 <div id="intro" class="row"><div><div class="kicker">Studio activity</div><h1>Night shift</h1></div><div id="activity"><div id="total">17 desks</div><p id="stamp">Waiting for a report</p></div></div>
 <section id="updates" aria-labelledby="newsTitle">
-<div class="row"><h2 id="newsTitle">Progress updates</h2><span class="kicker">Underworld · RC2</span><a href="#reels">See gameplay ↓</a></div>
+<div class="row"><h2 id="newsTitle">Progress updates</h2><span class="kicker">Underworld · RC4</span><a href="#underworld">Watch RC4 ↓</a></div>
+<a id="latest" href="#underworld"><span class="art"><img src="reels/underworld-rc4.jpg" width="320" height="180" alt=""><span class="watch" aria-hidden="true">▶</span></span><span><small>Watch · 20 sec · Silent</small><strong>Luna &amp; the Maw</strong><span>Fresh cuts, a magical feud and one very spicy packet.</span></span></a>
 <div id="news"></div><p id="reportState" role="status">Waiting for the latest desk reports.</p>
 </section>
 <div class="grid">
@@ -120,11 +137,22 @@ footer a{color:var(--gold)}#deck{scroll-margin-top:12px}
 <div class="bar"><i id="progress"></i></div><span id="detail">Waiting for a report</span></div></div>
 <details open><summary>Team <small id="count">17 desks</small></summary><div id="list"></div><p class="note">Desk briefs describe the phase. Activity comes from the latest report.</p></details>
 </section></div>
-<section id="reels" aria-labelledby="film-title"><p class="kicker">District Trials</p><h2 id="film-title">From the playtest</h2>
+<section id="reels" aria-labelledby="film-title"><p class="kicker">Underworld &amp; District Trials</p><h2 id="film-title">From the playtest</h2>
 <div class="films">
+<figure class="reel feature" id="underworld">
+<video controls playsinline muted preload="metadata" poster="reels/underworld-rc4.jpg" src="reels/underworld-rc4.mp4" aria-label="Underworld RC4. Silent reel of in-game stills showing the new look and Luna’s adventure."></video>
+<figcaption><p class="kicker">Underworld RC4　/　In-game stills</p><h3>Luna &amp; the Maw</h3><p>One snack, two rivals and a shortcut underground. See the Low Fade up close, then follow Luna to the Witch.</p>
+<button type="button" id="shareRC4" aria-live="polite">Copy RC4 reel link</button></figcaption>
+</figure>
+<details class="release"><summary>What’s new in RC4 <small>Playtest notes</small></summary>
+<div><p><b>In the mirror</b> Try Low Fade, one step left from Shaved. Pick Teezus, Mafox, Big-Paps, Jayne, Nazty or Fizz.</p>
+<p><b>On the turntable</b> The first two skips in a fresh fitting room play Glass Elevator and Milk Moon. Each menu song has its own control sounds.</p>
+<p><b>On the street</b> Look for Vesper Repair vans, new shop signs and the violet Gore-i-toes posters. Bring Luna to a poster to hear her whistle along to Goreitoes Salsa in the game.</p>
+<p><b>After dark</b> Linger at the Witch’s table with Luna. Try grappling the undead, pick glowing fruit or ask at uBlood Eats about a secret import.</p></div>
+</details>
 <figure class="reel feature" id="finn">
 <video controls playsinline preload="metadata" poster="reels/finn.jpg?rc=bell6" src="reels/finn.mp4?rc=bell6" aria-label="Finn and Willow at uBlood Eats. Captioned gameplay with a bump and a tray crash." aria-describedby="finn-info"></video>
-<figcaption><p class="kicker">RC6　/　16 sec　/　Sound on</p><h3>Finn &amp; Willow</h3><p id="finn-info">Finn answers the bell on his own. He’s got this. At least, he did until Willow heard the question. Turn up the sound for the trays.</p>
+<figcaption><p class="kicker">District Trials RC6　/　16 sec　/　Sound on</p><h3>Finn &amp; Willow</h3><p id="finn-info">Finn answers the bell on his own. He’s got this. At least, he did until Willow heard the question. Turn up the sound for the trays.</p>
 <button type="button" id="copyFilm" aria-live="polite">Copy clip link</button></figcaption>
 </figure>
 <figure class="reel"><video controls playsinline muted preload="metadata" poster="reels/dojo.jpg" src="reels/dojo.mp4" aria-label="Fighting district playtest, silent"></video><figcaption><h3>The fighting district</h3><p>A palm strike, a flying knee and an icy landing in the first RC1 playtest.</p></figcaption></figure>
@@ -141,72 +169,72 @@ const roster=[
 ];
 const topics=[
  [
-  "Coordination",
-  "Plan the Underworld playtest and follow up on issues raised by the team."
+  "Underworld RC4",
+  "The next playtest takes Luna from the Night Market to the Maw. The last imported snack stays safe until the way down is open."
  ],
  [
   "Windows build",
-  "Keep the previous player and saved characters safe while checking the new build."
+  "RC4 passed 651 automated checks and 21 Windows playtest routes. Controller feel is still up for player review."
  ],
  [
-  "Portrait design",
-  "Study face shapes from several angles and keep the same features under each beard."
+  "The Low Fade",
+  "A rounded top, sharp corners at the temples and room for both vampire ears. Look for the taper behind the ear."
  ],
  [
-  "Beard styles",
-  "Shape six facial hair styles around the existing face, from stubble to a pointed beard."
+  "Coils and colour",
+  "Frost and Ember now colour the curl tips. The short hair at the nape blends into the character’s skin tone."
  ],
  [
-  "Mansion",
-  "Break up the roof over the gallery and show where the rain gets in."
+  "Night Market signs",
+  "Follow the violet packets and bean tins through five areas. The red eye marks Vesper territory. Watch for the matching Vesper Repair vans."
  ],
  [
-  "Rain ambience",
-  "Check how the house and outdoor weather sound together."
+  "Luna’s whistle",
+  "Luna joins the advert with a whistle. Ask the Witch about the same snack to hear her much less enthusiastic reply."
  ],
  [
-  "Collars and claws",
-  "Fit the Midnight Coat at short and long neck settings. Check the claws on both hands."
+  "Six new names",
+  "Teezus, Mafox, Big-Paps, Jayne, Nazty and Fizz join the name picker for both body types. Older characters keep their names."
  ],
  [
-  "Controls",
-  "Check the creator controls and the walk from the bedroom to the stairs."
+  "A magical grudge",
+  "Bring Luna to the Witch and stay on foot near the table for 15 seconds. Close the book and let them finish their argument."
  ],
  [
-  "Desk updates",
-  "Follow progress on the PC and phone, including after the screen wakes."
+  "Save checks",
+  "The new hairstyle survives a save and a trip into the city. The under-counter pack returns if its journey to the Maw is interrupted."
  ],
  [
-  "Regression tests",
-  "Check fresh characters, saved profiles and trips between districts."
+  "Both ways down",
+  "One playtest took Luna to the Maw. Another used a packet carried by the player. Both opened the descent."
  ],
  [
-  "Model review",
-  "Compare the jaw, lips and ears on the same vampire with and without facial hair."
+  "Four angles",
+  "The side and rear views caught a protruding edge at the neck. A second fitting brought it in against the head."
  ],
  [
-  "Stage review",
-  "Trace the drips from the broken roof down to the floor. Check the stairs are clear."
+  "Street details",
+  "Five snack boards, four bean adverts and local businesses share the roads. Look up for Rose Archive and Hexglass on shop walls."
  ],
  [
-  "Playtest",
-  "Take Luna through the Maw and check the way home."
+  "Graveyard fights",
+  "Zombies and skeletons can tumble, be grabbed and get carried across the marsh. The Witch’s fire gives vampires a reason to dodge."
  ],
  [
-  "Creator frame",
-  "Check the garnet pixel borders around the menu and the character preview."
+  "Menu instruments",
+  "Each of the 12 menu songs gets its own sound when you move and a different reply when you confirm. Music off keeps a quiet click."
  ],
  [
-  "Creator music",
-  "Check the playlist while changing outfits and previewing a new vampire."
+  "Three new tracks",
+  "Glass Elevator changes pace mid-song. Milk Moon starts with plucked strings. Goreitoes Salsa is the theme behind the violet posters."
  ],
  [
-  "Audio review",
-  "Review the sound checks and flag where a listening pass is needed."
+  "Listening pass",
+  "Both R&B tracks were levelled against the fitting room. The team also checked rapid scrolling, the quieter Witch cue and Luna’s whistle."
  ],
  [
-  "Costume review",
-  "Look at every outfit and base layer in motion. Check the fit around shoulders and hands."
+  "Hair and wardrobe",
+  "Compare the Low Fade in Raven, Frost and Ember. Turn the preview to check the ears and the neckline. Headwear still needs a hands-on fitting."
  ]
 ]
 const briefs=topics.map(row=>row[1]);
@@ -665,7 +693,7 @@ function update(){
 }
  async function sync(force=false){
   if(reading||document.hidden)return
-  reading=true;by('refresh').disabled=true;by('net').textContent='Checking'
+  reading=true;by('refresh').disabled=true;if(force===true)write(by('net'),'Checking')
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000)
   try{
    const r=await fetch(feed+'?t='+(force===true?Date.now():Math.floor(Date.now()/15000)),{signal:controller.signal,cache:'no-store',credentials:'omit'})
@@ -702,12 +730,17 @@ window.addEventListener('hashchange',()=>{
  const desk=seats.find(s=>'#'+s.name.toLowerCase()===location.hash.toLowerCase())
  if(desk)choose(desk.id)
 })
-by('copyFilm').onclick=async()=>{
- const link=new URL(location.href)
- link.search='';link.hash='finn'
- try{await navigator.clipboard.writeText(link.href);by('copyFilm').textContent='Clip link copied'}
- catch{location.hash='finn';by('copyFilm').textContent='Copy the address above'}
- setTimeout(()=>by('copyFilm').textContent='Copy clip link',3200)
+for(const id of ['copyFilm','shareRC4']){
+ const button=by(id),label=button.textContent
+ const target=button.closest('figure').id
+ button.onclick=async()=>{
+  const link=new URL(location.href)
+  link.search=target==='underworld'?'?rc=underworld4':''
+  link.hash=target
+  try{await navigator.clipboard.writeText(link.href);button.textContent='Clip link copied'}
+  catch{location.hash=target;button.textContent='Copy the address above'}
+  setTimeout(()=>button.textContent=label,3200)
+ }
 }
 by('refresh').onclick=()=>sync(true)
 window.addEventListener('pageshow',()=>sync(true))
